@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_salary_wizard_form" model="ir.ui.view">
+            <field name="name">hr.gym.salary.wizard.form</field>
+            <field name="model">hr.gym.salary.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Trainer Salary">
+                    <group>
+                        <field name="trainer_id"/>
+                        <field name="period_date"/>
+                    </group>
+                    <footer>
+                        <button name="action_open_salary" type="object" string="Open Salary" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

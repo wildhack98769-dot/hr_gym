@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="rule_hr_gym_hall_active_only" model="ir.rule">
+            <field name="name">Gym halls: active only</field>
+            <field name="model_id" ref="model_hr_gym_hall"/>
+            <field name="domain_force">[('active', '=', True)]</field>
+            <field name="groups" eval="[(4, ref('group_hr_gym_user')), (4, ref('group_hr_gym_admin'))]"/>
+        </record>
+
+        <record id="rule_hr_gym_booking_no_cancelled" model="ir.rule">
+            <field name="name">Gym bookings: no cancelled records</field>
+            <field name="model_id" ref="model_hr_gym_booking"/>
+            <field name="domain_force">[('state', '!=', 'cancelled')]</field>
+            <field name="groups" eval="[(4, ref('group_hr_gym_user')), (4, ref('group_hr_gym_admin'))]"/>
+        </record>
+    </data>
+</odoo>

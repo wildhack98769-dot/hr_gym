@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_client_tree" model="ir.ui.view">
+            <field name="name">hr.gym.client.tree</field>
+            <field name="model">hr.gym.client</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                    <field name="discount_card_id"/>
+                    <field name="current_booking_count"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_client_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.client.kanban</field>
+            <field name="model">hr.gym.client</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="image_1920"/>
+                    <field name="phone"/>
+                    <field name="email"/>
+                    <field name="discount_card_id"/>
+                    <field name="current_booking_count"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <div class="flex-shrink-0 rounded-3 overflow-hidden" style="width: 64px; height: 64px;">
+                                        <field name="image_1920" widget="image" options="{'size': [64, 64]}" class="w-100 h-100"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="o_kanban_record_top">
+                                            <strong><field name="name"/></strong>
+                                        </div>
+                                        <div class="mt8">
+                                            <div>Phone: <field name="phone"/></div>
+                                            <div>Email: <field name="email"/></div>
+                                            <div>Card: <field name="discount_card_id"/></div>
+                                            <div>Bookings: <field name="current_booking_count"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_client_form" model="ir.ui.view">
+            <field name="name">hr.gym.client.form</field>
+            <field name="model">hr.gym.client</field>
+            <field name="arch" type="xml">
+                <form string="Client">
+                    <header>
+                        <button name="%(action_report_hr_gym_client_history_pdf)d" type="action" string="Print History" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="d-flex align-items-start gap-3">
+                            <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_1920'}"/>
+                            <div class="oe_title flex-grow-1">
+                                <h1><field name="name" placeholder="Client name"/></h1>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <field name="birth_date"/>
+                            </group>
+                            <group>
+                                <field name="discount_card_id"/>
+                                <field name="active"/>
+                                <field name="current_booking_count" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Bookings">
+                                <field name="booking_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="session_start"/>
+                                        <field name="session_id"/>
+                                        <field name="hall_id"/>
+                                        <field name="trainer_id"/>
+                                        <field name="state"/>
+                                        <field name="price_before_discount"/>
+                                        <field name="discount_rate"/>
+                                        <field name="final_price"/>
+                                        <field name="paid_amount"/>
+                                        <field name="balance"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Payments">
+                                <field name="payment_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="payment_date"/>
+                                        <field name="journal_id"/>
+                                        <field name="amount"/>
+                                        <field name="method"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Sessions">
+                                <field name="session_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="start_datetime"/>
+                                        <field name="hall_id"/>
+                                        <field name="trainer_id"/>
+                                        <field name="status"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_client_search" model="ir.ui.view">
+            <field name="name">hr.gym.client.search</field>
+            <field name="model">hr.gym.client</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_client" model="ir.actions.act_window">
+            <field name="name">Clients</field>
+            <field name="res_model">hr.gym.client</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="view_hr_gym_client_search"/>
+        </record>
+    </data>
+</odoo>

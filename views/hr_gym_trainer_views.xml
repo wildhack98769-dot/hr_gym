@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_trainer_tree" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.tree</field>
+            <field name="model">hr.gym.trainer</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="specialization"/>
+                    <field name="hourly_rate"/>
+                    <field name="current_month_hours"/>
+                    <field name="current_month_salary"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.kanban</field>
+            <field name="model">hr.gym.trainer</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="image_1920"/>
+                    <field name="specialization"/>
+                    <field name="hourly_rate"/>
+                    <field name="current_month_hours"/>
+                    <field name="current_month_salary"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <div class="flex-shrink-0 rounded-3 overflow-hidden" style="width: 64px; height: 64px;">
+                                        <field name="image_1920" widget="image" options="{'size': [64, 64]}" class="w-100 h-100"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="o_kanban_record_top">
+                                            <strong><field name="name"/></strong>
+                                        </div>
+                                        <div class="mt8">
+                                            <div>Specialization: <field name="specialization"/></div>
+                                            <div>Rate: <field name="hourly_rate"/></div>
+                                            <div>Hours: <field name="current_month_hours"/></div>
+                                            <div>Salary: <field name="current_month_salary"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_form" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.form</field>
+            <field name="model">hr.gym.trainer</field>
+            <field name="arch" type="xml">
+                <form string="Trainer">
+                    <header>
+                        <button name="action_open_salary_wizard" type="object" string="Calculate Salary" class="btn-primary"/>
+                        <button name="%(action_report_hr_gym_trainer_history_pdf)d" type="action" string="Print History" class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="d-flex align-items-start gap-3">
+                            <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_1920'}"/>
+                            <div class="oe_title flex-grow-1">
+                                <h1><field name="name" placeholder="Trainer name"/></h1>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <field name="specialization"/>
+                            </group>
+                            <group>
+                                <field name="hourly_rate"/>
+                                <field name="price_factor"/>
+                                <field name="active"/>
+                                <field name="current_month_hours" readonly="1"/>
+                                <field name="current_month_salary" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Allowed Halls">
+                            <field name="hall_ids" widget="many2many_tags"/>
+                        </group>
+                        <notebook>
+                            <page string="Sessions">
+                                <field name="session_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="start_datetime"/>
+                                        <field name="end_datetime"/>
+                                        <field name="hall_id"/>
+                                        <field name="class_type_id"/>
+                                        <field name="status"/>
+                                        <field name="client_count"/>
+                                        <field name="counted_in_salary"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Salary Records">
+                                <field name="salary_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="year"/>
+                                        <field name="month"/>
+                                        <field name="work_hours"/>
+                                        <field name="hourly_rate"/>
+                                        <field name="amount"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_search" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.search</field>
+            <field name="model">hr.gym.trainer</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_trainer" model="ir.actions.act_window">
+            <field name="name">Trainers</field>
+            <field name="res_model">hr.gym.trainer</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="view_hr_gym_trainer_search"/>
+        </record>
+    </data>
+</odoo>

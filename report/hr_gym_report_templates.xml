@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_hr_gym_common_style">
+        <t>
+            <style type="text/css">
+                .o_hr_gym_report {
+                    font-family: DejaVu Sans, Arial, sans-serif;
+                    font-size: 12px;
+                    color: #212529;
+                }
+
+                .o_hr_gym_report h2,
+                .o_hr_gym_report h3,
+                .o_hr_gym_report h4 {
+                    color: #1f2937;
+                }
+
+                .o_hr_gym_report table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                .o_hr_gym_report th,
+                .o_hr_gym_report td {
+                    vertical-align: top;
+                }
+            </style>
+        </t>
+    </template>
+
+    <template id="report_hr_gym_session_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-call="hr_gym.report_hr_gym_common_style"/>
+                <div class="page o_hr_gym_report">
+                    <h2>Gym Sessions</h2>
+                    <t t-foreach="docs" t-as="session">
+                        <div class="mb-3">
+                            <h4><t t-esc="session.name"/></h4>
+                            <p>
+                                <strong>Date:</strong> <t t-esc="session.start_datetime"/>
+                                <br/>
+                                <strong>Hall:</strong> <t t-esc="session.hall_id.display_name"/>
+                                <br/>
+                                <strong>Trainer:</strong> <t t-esc="session.trainer_id.display_name"/>
+                                <br/>
+                                <strong>Class Type:</strong> <t t-esc="session.class_type_id.display_name"/>
+                                <br/>
+                                <strong>Status:</strong> <t t-esc="dict(session._fields['status'].selection).get(session.status, session.status)"/>
+                            </p>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Clients</th>
+                                        <th>Count</th>
+                                        <th>Duration</th>
+                                        <th>Base Price</th>
+                                        <th>Final Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><t t-esc="', '.join(session.client_ids.mapped('name')) if session.client_ids else '-'"/></td>
+                                        <td><t t-esc="session.client_count"/></td>
+                                        <td><t t-esc="session.duration_hours"/></td>
+                                        <td><t t-esc="session.base_price"/></td>
+                                        <td><t t-esc="session.final_price"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_hr_gym_client_history_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-call="hr_gym.report_hr_gym_common_style"/>
+                <div class="page o_hr_gym_report">
+                    <t t-foreach="docs" t-as="client">
+                        <h2>Client History</h2>
+                        <h3><t t-esc="client.name"/></h3>
+                        <p>
+                            <strong>Phone:</strong> <t t-esc="client.phone or '-'"/>
+                            <br/>
+                            <strong>Email:</strong> <t t-esc="client.email or '-'"/>
+                            <br/>
+                            <strong>Discount Card:</strong> <t t-esc="client.discount_card_id.display_name if client.discount_card_id else '-'"/>
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Session</th>
+                                    <th>Date</th>
+                                    <th>Hall</th>
+                                    <th>Trainer</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="client.booking_ids" t-as="booking">
+                                    <tr>
+                                        <td><t t-esc="booking.session_id.display_name"/></td>
+                                        <td><t t-esc="booking.session_start"/></td>
+                                        <td><t t-esc="booking.hall_id.display_name"/></td>
+                                        <td><t t-esc="booking.trainer_id.display_name"/></td>
+                                        <td><t t-esc="dict(booking._fields['state'].selection).get(booking.state, booking.state)"/></td>
+                                        <td><t t-esc="booking.final_price"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p><strong>Total payments:</strong> <t t-esc="sum(client.payment_ids.mapped('amount'))"/></p>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_hr_gym_trainer_history_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-call="hr_gym.report_hr_gym_common_style"/>
+                <div class="page o_hr_gym_report">
+                    <t t-foreach="docs" t-as="trainer">
+                        <h2>Trainer History</h2>
+                        <h3><t t-esc="trainer.name"/></h3>
+                        <p>
+                            <strong>Specialization:</strong> <t t-esc="trainer.specialization or '-'"/>
+                            <br/>
+                            <strong>Hourly Rate:</strong> <t t-esc="trainer.hourly_rate"/>
+                            <br/>
+                            <strong>Current Month Hours:</strong> <t t-esc="trainer.current_month_hours"/>
+                            <br/>
+                            <strong>Current Month Salary:</strong> <t t-esc="trainer.current_month_salary"/>
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Session</th>
+                                    <th>Date</th>
+                                    <th>Hall</th>
+                                    <th>Type</th>
+                                    <th>Clients</th>
+                                    <th>Hours</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="trainer.session_ids" t-as="session">
+                                    <tr>
+                                        <td><t t-esc="session.name"/></td>
+                                        <td><t t-esc="session.start_datetime"/></td>
+                                        <td><t t-esc="session.hall_id.display_name"/></td>
+                                        <td><t t-esc="session.class_type_id.display_name"/></td>
+                                        <td><t t-esc="session.client_count"/></td>
+                                        <td><t t-esc="session.duration_hours"/></td>
+                                        <td><t t-esc="dict(session._fields['status'].selection).get(session.status, session.status)"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_hr_gym_salary_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-call="hr_gym.report_hr_gym_common_style"/>
+                <div class="page o_hr_gym_report">
+                    <t t-foreach="docs" t-as="salary">
+                        <h2>Trainer Salary Slip</h2>
+                        <h3><t t-esc="salary.name"/></h3>
+                        <p>
+                            <strong>Trainer:</strong> <t t-esc="salary.trainer_id.display_name"/>
+                            <br/>
+                            <strong>Period:</strong> <t t-esc="salary.month"/> / <t t-esc="salary.year"/>
+                            <br/>
+                            <strong>Hours:</strong> <t t-esc="salary.work_hours"/>
+                            <br/>
+                            <strong>Hourly Rate:</strong> <t t-esc="salary.hourly_rate"/>
+                            <br/>
+                            <strong>Amount:</strong> <t t-esc="salary.amount"/>
+                            <br/>
+                            <strong>Status:</strong> <t t-esc="dict(salary._fields['state'].selection).get(salary.state, salary.state)"/>
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Session</th>
+                                    <th>Hall</th>
+                                    <th>Type</th>
+                                    <th>Clients</th>
+                                    <th>Hours</th>
+                                    <th>Counted</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="salary.line_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line.date"/></td>
+                                        <td><t t-esc="line.session_id.display_name"/></td>
+                                        <td><t t-esc="line.hall_id.display_name"/></td>
+                                        <td><t t-esc="line.class_type_id.display_name"/></td>
+                                        <td><t t-esc="line.client_count"/></td>
+                                        <td><t t-esc="line.duration_hours"/></td>
+                                        <td><t t-esc="'Yes' if line.counted_in_salary else 'No'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

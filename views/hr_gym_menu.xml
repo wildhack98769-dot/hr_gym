@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_hr_gym_root" name="Gym Management" sequence="10" web_icon="hr_gym,static/description/icon.svg"/>
+
+        <menuitem id="menu_hr_gym_master" name="Master Data" parent="menu_hr_gym_root" sequence="10"/>
+        <menuitem id="menu_hr_gym_ops" name="Operations" parent="menu_hr_gym_root" sequence="20"/>
+        <menuitem id="menu_hr_gym_reports" name="Reports" parent="menu_hr_gym_root" sequence="30"/>
+
+        <menuitem id="menu_hr_gym_halls" name="Halls" parent="menu_hr_gym_master" action="action_hr_gym_hall" sequence="10"/>
+        <menuitem id="menu_hr_gym_class_types" name="Class Types" parent="menu_hr_gym_master" action="action_hr_gym_class_type" sequence="20"/>
+        <menuitem id="menu_hr_gym_discount_cards" name="Discount Cards" parent="menu_hr_gym_master" action="action_hr_gym_discount_card" sequence="30"/>
+        <menuitem id="menu_hr_gym_clients" name="Clients" parent="menu_hr_gym_master" action="action_hr_gym_client" sequence="40"/>
+        <menuitem id="menu_hr_gym_trainers" name="Trainers" parent="menu_hr_gym_master" action="action_hr_gym_trainer" sequence="50"/>
+
+        <menuitem id="menu_hr_gym_sessions" name="Schedule" parent="menu_hr_gym_ops" action="action_hr_gym_class_session" sequence="10"/>
+        <menuitem id="menu_hr_gym_bookings" name="Bookings" parent="menu_hr_gym_ops" action="action_hr_gym_booking" sequence="20"/>
+        <menuitem id="menu_hr_gym_payments" name="Payments" parent="menu_hr_gym_ops" action="action_hr_gym_payment" sequence="30"/>
+        <menuitem id="menu_hr_gym_salaries" name="Trainer Salaries" parent="menu_hr_gym_ops" action="action_hr_gym_trainer_salary" sequence="40"/>
+
+        <menuitem id="menu_hr_gym_report_classes_period" name="Classes by Period" parent="menu_hr_gym_reports" action="action_hr_gym_report_classes_period" sequence="10"/>
+        <menuitem id="menu_hr_gym_report_hall_load" name="Hall Load" parent="menu_hr_gym_reports" action="action_hr_gym_report_hall_load" sequence="20"/>
+        <menuitem id="menu_hr_gym_report_client_attendance" name="Client Attendance" parent="menu_hr_gym_reports" action="action_hr_gym_report_client_attendance" sequence="30"/>
+        <menuitem id="menu_hr_gym_report_client_history" name="Client History" parent="menu_hr_gym_reports" action="action_hr_gym_report_client_history" sequence="40"/>
+        <menuitem id="menu_hr_gym_report_trainer_history" name="Trainer History" parent="menu_hr_gym_reports" action="action_hr_gym_report_trainer_history" sequence="50"/>
+        <menuitem id="menu_hr_gym_report_salary_month" name="Salary by Month" parent="menu_hr_gym_reports" action="action_hr_gym_report_salary_month" sequence="60"/>
+        <menuitem id="menu_hr_gym_report_revenue_hall" name="Revenue by Hall" parent="menu_hr_gym_reports" action="action_hr_gym_report_revenue_hall" sequence="70"/>
+        <menuitem id="menu_hr_gym_report_revenue_type" name="Revenue by Class Type" parent="menu_hr_gym_reports" action="action_hr_gym_report_revenue_type" sequence="80"/>
+    </data>
+</odoo>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_class_session_tree" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.tree</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="start_datetime"/>
+                    <field name="end_datetime"/>
+                    <field name="hall_id"/>
+                    <field name="trainer_id"/>
+                    <field name="class_type_id"/>
+                    <field name="client_count"/>
+                    <field name="base_price"/>
+                    <field name="final_price"/>
+                    <field name="status"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.kanban</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="start_datetime"/>
+                    <field name="hall_id"/>
+                    <field name="trainer_id"/>
+                    <field name="class_type_id"/>
+                    <field name="client_count"/>
+                    <field name="base_price"/>
+                    <field name="status"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="mt8">
+                                    <div>Start: <field name="start_datetime"/></div>
+                                    <div>Hall: <field name="hall_id"/></div>
+                                    <div>Trainer: <field name="trainer_id"/></div>
+                                    <div>Clients: <field name="client_count"/></div>
+                                    <div class="mt-2">
+                                        <t t-if="record.status.raw_value == 'planned'">
+                                            <div class="badge rounded-pill text-bg-primary"><field name="status"/></div>
+                                        </t>
+                                        <t t-elif="record.status.raw_value == 'done'">
+                                            <div class="badge rounded-pill text-bg-success"><field name="status"/></div>
+                                        </t>
+                                        <t t-elif="record.status.raw_value == 'cancelled'">
+                                            <div class="badge rounded-pill text-bg-danger"><field name="status"/></div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_form" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.form</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <form string="Class Session">
+                    <header>
+                        <button name="action_open_booking_wizard" type="object" string="Book Client" class="btn-primary"/>
+                        <button name="action_set_done" type="object" string="Mark Done" class="btn-success"/>
+                        <button name="action_cancel" type="object" string="Cancel" class="btn-secondary"/>
+                        <button name="%(action_report_hr_gym_session_pdf)d" type="action" string="Print PDF" class="btn-secondary"/>
+                        <field name="status" widget="statusbar" statusbar_visible="planned,done,cancelled"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Session name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="class_type_id"/>
+                                <field name="hall_id"/>
+                                <field name="trainer_id"/>
+                                <field name="client_id"/>
+                            </group>
+                            <group>
+                                <field name="start_datetime"/>
+                                <field name="end_datetime"/>
+                                <field name="duration_hours"/>
+                                <field name="max_participants"/>
+                                <field name="counted_in_salary"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="base_price"/>
+                                <field name="final_price"/>
+                                <field name="client_count" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="note" nolabel="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Bookings">
+                                <field name="booking_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="client_id"/>
+                                        <field name="state"/>
+                                        <field name="final_price"/>
+                                        <field name="paid_amount"/>
+                                        <field name="balance"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_calendar" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.calendar</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <calendar date_start="start_datetime" date_stop="end_datetime" string="Gym Schedule" color="trainer_id">
+                    <field name="name"/>
+                    <field name="hall_id"/>
+                    <field name="trainer_id"/>
+                    <field name="class_type_id"/>
+                    <field name="status"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_search" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.search</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_pivot" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.pivot</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <pivot string="Gym Session Analysis">
+                    <field name="hall_id" type="row"/>
+                    <field name="trainer_id" type="col"/>
+                    <field name="client_count" type="measure"/>
+                    <field name="duration_hours" type="measure"/>
+                    <field name="base_price" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_graph" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.graph</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="arch" type="xml">
+                <graph string="Gym Session Analysis" type="bar">
+                    <field name="hall_id"/>
+                    <field name="client_count" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_class_session" model="ir.actions.act_window">
+            <field name="name">Sessions</field>
+            <field name="res_model">hr.gym.class.session</field>
+            <field name="view_mode">kanban,list,calendar,form,pivot,graph</field>
+            <field name="search_view_id" ref="view_hr_gym_class_session_search"/>
+        </record>
+
+        <record id="action_hr_gym_session_schedule" model="ir.actions.act_window">
+            <field name="name">Session Schedule</field>
+            <field name="res_model">hr.gym.class.session</field>
+            <field name="view_mode">kanban,calendar,list,form</field>
+            <field name="search_view_id" ref="view_hr_gym_class_session_search"/>
+        </record>
+    </data>
+</odoo>

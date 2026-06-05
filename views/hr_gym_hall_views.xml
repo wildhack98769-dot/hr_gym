@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_hall_tree" model="ir.ui.view">
+            <field name="name">hr.gym.hall.tree</field>
+            <field name="model">hr.gym.hall</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="parent_id" invisible="1"/>
+                    <field name="name"/>
+                    <field name="capacity"/>
+                    <field name="total_capacity"/>
+                    <field name="price_factor"/>
+                    <field name="active"/>
+                    <field name="session_count"/>
+                    <field name="booking_count"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_hall_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.hall.kanban</field>
+            <field name="model">hr.gym.hall</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="parent_id"/>
+                    <field name="name"/>
+                    <field name="image_1920"/>
+                    <field name="capacity"/>
+                    <field name="total_capacity"/>
+                    <field name="price_factor"/>
+                    <field name="session_count"/>
+                    <field name="booking_count"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <div class="flex-shrink-0 rounded-3 overflow-hidden" style="width: 64px; height: 64px;">
+                                        <field name="image_1920" widget="image" options="{'size': [64, 64]}" class="w-100 h-100"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="o_kanban_record_top">
+                                            <strong><field name="name"/></strong>
+                                        </div>
+                                        <div class="mt8">
+                                            <t t-if="record.parent_id.raw_value">
+                                                <div>Capacity: <field name="capacity"/></div>
+                                            </t>
+                                            <t t-else="">
+                                                <div>Capacity: <field name="total_capacity"/></div>
+                                            </t>
+                                            <div>Price factor: <field name="price_factor"/></div>
+                                            <div>Sessions: <field name="session_count"/></div>
+                                            <div>Bookings: <field name="booking_count"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_hall_form" model="ir.ui.view">
+            <field name="name">hr.gym.hall.form</field>
+            <field name="model">hr.gym.hall</field>
+            <field name="arch" type="xml">
+                <form string="Gym Hall">
+                    <header>
+                        <button name="action_open_schedule" type="object" string="View Schedule" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="d-flex align-items-start gap-3">
+                            <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_1920'}"/>
+                            <div class="oe_title flex-grow-1">
+                                <h1><field name="name" placeholder="Hall name"/></h1>
+                            </div>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="parent_id"/>
+                                <field name="capacity"/>
+                                <field name="total_capacity" readonly="1"/>
+                                <field name="price_factor"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="class_type_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description"/>
+                                <field name="schedule_note"/>
+                            </page>
+                            <page string="Sessions">
+                                <field name="session_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="start_datetime"/>
+                                        <field name="end_datetime"/>
+                                        <field name="trainer_id"/>
+                                        <field name="class_type_id"/>
+                                        <field name="status"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_hall_search" model="ir.ui.view">
+            <field name="name">hr.gym.hall.search</field>
+            <field name="model">hr.gym.hall</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <filter name="group_by_parent" string="Group by Parent" context="{'group_by': 'parent_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_hall" model="ir.actions.act_window">
+            <field name="name">Halls</field>
+            <field name="res_model">hr.gym.hall</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="view_hr_gym_hall_search"/>
+        </record>
+    </data>
+</odoo>

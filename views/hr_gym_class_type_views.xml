@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_class_type_tree" model="ir.ui.view">
+            <field name="name">hr.gym.class.type.tree</field>
+            <field name="model">hr.gym.class.type</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="parent_id" invisible="1"/>
+                    <field name="name"/>
+                    <field name="mode"/>
+                    <field name="base_price"/>
+                    <field name="default_duration"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_type_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.class.type.kanban</field>
+            <field name="model">hr.gym.class.type</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="parent_id"/>
+                    <field name="name"/>
+                    <field name="mode"/>
+                    <field name="base_price"/>
+                    <field name="default_duration"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="mt8">
+                                    <div>Mode: <field name="mode"/></div>
+                                    <div>Base Price: <field name="base_price"/></div>
+                                    <div>Duration: <field name="default_duration"/></div>
+                                    <div>Active: <field name="active"/></div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_type_form" model="ir.ui.view">
+            <field name="name">hr.gym.class.type.form</field>
+            <field name="model">hr.gym.class.type</field>
+            <field name="arch" type="xml">
+                <form string="Class Type">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="parent_id"/>
+                                <field name="name"/>
+                                <field name="mode"/>
+                                <field name="base_price"/>
+                            </group>
+                            <group>
+                                <field name="default_duration"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" nolabel="1"/>
+                        </group>
+                        <group string="Allowed Halls">
+                            <field name="hall_ids" widget="many2many_tags"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_class_type" model="ir.actions.act_window">
+            <field name="name">Class Types</field>
+            <field name="res_model">hr.gym.class.type</field>
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+    </data>
+</odoo>

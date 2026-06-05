@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_discount_card_tree" model="ir.ui.view">
+            <field name="name">hr.gym.discount.card.tree</field>
+            <field name="model">hr.gym.discount.card</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="discount_percent"/>
+                    <field name="valid_from"/>
+                    <field name="valid_to"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_discount_card_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.discount.card.kanban</field>
+            <field name="model">hr.gym.discount.card</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="discount_percent"/>
+                    <field name="valid_from"/>
+                    <field name="valid_to"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <t t-set="discount_percent" t-value="record.discount_percent.raw_value or 0.0"/>
+                            <div t-att-style="'background: linear-gradient(180deg, #ffffff 0%, #f4f6f8 100%); border-left: 5px solid #cbd5e1;'" t-if="discount_percent == 0.0" class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                    <div class="badge rounded-pill text-bg-light border text-dark ms-auto">White</div>
+                                </div>
+                                <div class="mt8">
+                                    <div>Discount: <field name="discount_percent"/>%</div>
+                                    <div>Valid from: <field name="valid_from"/></div>
+                                    <div>Valid to: <field name="valid_to"/></div>
+                                    <div>Active: <field name="active"/></div>
+                                </div>
+                            </div>
+                            <div t-att-style="'background: linear-gradient(180deg, #f7f9fc 0%, #e5eaf2 100%); border-left: 5px solid #aeb8c8;'" t-elif="discount_percent &lt;= 10.0" class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                    <div class="badge rounded-pill text-bg-secondary ms-auto">Silver</div>
+                                </div>
+                                <div class="mt8">
+                                    <div>Discount: <field name="discount_percent"/>%</div>
+                                    <div>Valid from: <field name="valid_from"/></div>
+                                    <div>Valid to: <field name="valid_to"/></div>
+                                    <div>Active: <field name="active"/></div>
+                                </div>
+                            </div>
+                            <div t-att-style="'background: linear-gradient(180deg, #fff7d6 0%, #f3d36c 100%); border-left: 5px solid #c79a1f;'" t-else="" class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                    <div class="badge rounded-pill text-bg-warning text-dark ms-auto">Gold</div>
+                                </div>
+                                <div class="mt8">
+                                    <div>Discount: <field name="discount_percent"/>%</div>
+                                    <div>Valid from: <field name="valid_from"/></div>
+                                    <div>Valid to: <field name="valid_to"/></div>
+                                    <div>Active: <field name="active"/></div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_discount_card_form" model="ir.ui.view">
+            <field name="name">hr.gym.discount.card.form</field>
+            <field name="model">hr.gym.discount.card</field>
+            <field name="arch" type="xml">
+                <form string="Discount Card">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="discount_percent"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="valid_from"/>
+                                <field name="valid_to"/>
+                                <field name="class_type_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="condition_text" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_discount_card" model="ir.actions.act_window">
+            <field name="name">Discount Cards</field>
+            <field name="res_model">hr.gym.discount.card</field>
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+    </data>
+</odoo>

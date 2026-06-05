@@ -1,0 +1,1732 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_gym
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-05 11:18+0000\n"
+"PO-Revision-Date: 2026-06-05 11:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_gym
+#: model:ir.actions.report,print_report_name:hr_gym.action_report_hr_gym_client_history_pdf
+msgid "'Client History - %s' % (object.name or '')"
+msgstr "'Історія клієнта - %s' % (object.name or '')"
+
+#. module: hr_gym
+#: model:ir.actions.report,print_report_name:hr_gym.action_report_hr_gym_session_pdf
+msgid "'Gym Sessions - %s' % (object.name or '')"
+msgstr "'Заняття спортзалу - %s' % (object.name or '')"
+
+#. module: hr_gym
+#: model:ir.actions.report,print_report_name:hr_gym.action_report_hr_gym_salary_pdf
+msgid "'Salary Slip - %s' % (object.name or '')"
+msgstr "'Розрахунковий лист - %s' % (object.name or '')"
+
+#. module: hr_gym
+#: model:ir.actions.report,print_report_name:hr_gym.action_report_hr_gym_trainer_history_pdf
+msgid "'Trainer History - %s' % (object.name or '')"
+msgstr "'Історія тренера - %s' % (object.name or '')"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid ""
+"<br/>\n"
+"                                <strong>Class Type:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Тип заняття:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid ""
+"<br/>\n"
+"                                <strong>Hall:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Зала:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid ""
+"<br/>\n"
+"                                <strong>Status:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Статус:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid ""
+"<br/>\n"
+"                                <strong>Trainer:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Тренер:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid ""
+"<br/>\n"
+"                            <strong>Amount:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Сума:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid ""
+"<br/>\n"
+"                            <strong>Current Month Hours:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Години поточного місяця:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid ""
+"<br/>\n"
+"                            <strong>Current Month Salary:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Зарплата поточного місяця:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+msgid ""
+"<br/>\n"
+"                            <strong>Discount Card:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Дисконтна картка:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+msgid ""
+"<br/>\n"
+"                            <strong>Email:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Ел. пошта:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid ""
+"<br/>\n"
+"                            <strong>Hourly Rate:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Погодинна ставка:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid ""
+"<br/>\n"
+"                            <strong>Hours:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Години:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid ""
+"<br/>\n"
+"                            <strong>Period:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Період:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid ""
+"<br/>\n"
+"                            <strong>Status:</strong>"
+msgstr ""
+"<br/>\n"
+"                            <strong>Статус:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Дата:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+msgid "<strong>Phone:</strong>"
+msgstr "<strong>Телефон:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "<strong>Specialization:</strong>"
+msgstr "<strong>Спеціалізація:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+msgid "<strong>Total payments:</strong>"
+msgstr "<strong>Загальна сума платежів:</strong>"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid "<strong>Trainer:</strong>"
+msgstr "<strong>Тренер:</strong>"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_needaction
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_needaction
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_needaction
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_needaction
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_needaction
+msgid "Action Needed"
+msgstr "Потрібна дія"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__active
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__active
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__active
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__active
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__active
+msgid "Active"
+msgstr "Активний"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_type_kanban
+msgid "Active:"
+msgstr "Активний:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_ids
+msgid "Activities"
+msgstr "Дії"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+msgid "White"
+msgstr "Білий"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+msgid "Silver"
+msgstr "Срібний"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+msgid "Gold"
+msgstr "Золотий"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_exception_decoration
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_exception_decoration
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_exception_decoration
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_exception_decoration
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Оформлення винятку активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_state
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_state
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_state
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_state
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_state
+msgid "Activity State"
+msgstr "Стан активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_type_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_type_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_type_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_type_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Іконка типу активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__hall_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__hall_ids
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_type_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Allowed Halls"
+msgstr "Дозволені зали"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__amount
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__amount
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+msgid "Amount"
+msgstr "Сума"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_kanban
+msgid "Amount:"
+msgstr "Сума:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__class_type_ids
+msgid "Applicable Class Types"
+msgstr "Застосовні типи занять"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_attachment_count
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_attachment_count
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_attachment_count
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_attachment_count
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_attachment_count
+msgid "Attachment Count"
+msgstr "Кількість вкладень"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_graph
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_pivot
+msgid "Attendance and Revenue"
+msgstr "Відвідуваність і дохід"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_booking__state__attended
+msgid "Attended"
+msgstr "Відвідано"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__class_type_ids
+msgid "Available Class Types"
+msgstr "Доступні типи занять"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__balance
+msgid "Balance"
+msgstr "Баланс"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__price_before_discount
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__base_price
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__base_price
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid "Base Price"
+msgstr "Базова ціна"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_type_kanban
+msgid "Base Price:"
+msgstr "Базова ціна:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__birth_date
+msgid "Birth Date"
+msgstr "Дата народження"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_wizard_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+msgid "Book Client"
+msgstr "Записати клієнта"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__booking_id
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_form
+msgid "Booking"
+msgstr "Запис"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__booking_count
+msgid "Booking Count"
+msgstr "Кількість записів"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_booking
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__booking_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__booking_ids
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_bookings
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_form
+msgid "Bookings"
+msgstr "Записи"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_kanban
+msgid "Bookings:"
+msgstr "Записи:"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Calculate Salary"
+msgstr "Розрахувати зарплату"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_wizard_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_salary_wizard_form
+msgid "Cancel"
+msgstr "Скасувати"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_booking__state__cancelled
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_class_session__status__cancelled
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__state__cancelled
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_trainer_salary_line__session_status__cancelled
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__capacity
+msgid "Capacity"
+msgstr "Місткість"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_kanban
+msgid "Capacity:"
+msgstr "Місткість:"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__method__card
+msgid "Card"
+msgstr "Картка"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_kanban
+msgid "Card:"
+msgstr "Картка:"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__method__cash
+msgid "Cash"
+msgstr "Готівка"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+msgid "Class Session"
+msgstr "Заняття"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__class_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__class_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__class_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__class_type_id
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_type_form
+msgid "Class Type"
+msgstr "Тип заняття"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_class_type
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_class_types
+msgid "Class Types"
+msgstr "Типи занять"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_classes_period
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_classes_period
+msgid "Classes by Period"
+msgstr "Заняття за період"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__client_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__client_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__client_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__client_id
+#: model:ir.model.fields.selection,name:hr_gym.selection__res_partner__gym_contact_role__client
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_form
+msgid "Client"
+msgstr "Клієнт"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_client_attendance
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_client_attendance
+msgid "Client Attendance"
+msgstr "Відвідуваність клієнтів"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__client_count
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__client_count
+msgid "Client Count"
+msgstr "Кількість клієнтів"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_client_history
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+msgid "Client History"
+msgstr "Історія клієнта"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_client_history
+msgid "Client Training History"
+msgstr "Історія тренувань клієнта"
+
+#. module: hr_gym
+#: model:ir.actions.report,name:hr_gym.action_report_hr_gym_client_history_pdf
+msgid "Client Training History PDF"
+msgstr "PDF історії тренувань клієнта"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_form
+msgid "Client name"
+msgstr "Ім'я клієнта"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_kanban
+msgid "Client:"
+msgstr "Клієнт:"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_client
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__client_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__client_ids
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_clients
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Clients"
+msgstr "Клієнти"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_kanban
+msgid "Clients:"
+msgstr "Клієнти:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__condition_text
+msgid "Conditions"
+msgstr "Умови"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_form
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_booking__state__confirmed
+msgid "Confirmed"
+msgstr "Підтверджено"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_res_partner
+msgid "Contact"
+msgstr "Контакт"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid "Count"
+msgstr "Підрахунок"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid "Counted"
+msgstr "Підраховано"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__counted_in_salary
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__counted_in_salary
+msgid "Counted In Salary"
+msgstr "Враховується в зарплаті"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_wizard_form
+msgid "Create Booking"
+msgstr "Створити запис"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__create_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__create_uid
+msgid "Created by"
+msgstr "Створено користувачем"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__create_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__create_date
+msgid "Created on"
+msgstr "Створено"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__currency_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__currency_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__currency_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__currency_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__current_booking_count
+msgid "Current Booking Count"
+msgstr "Поточна кількість записів"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__current_month_hours
+msgid "Current Month Hours"
+msgstr "Години поточного місяця"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__current_month_salary
+msgid "Current Month Salary"
+msgstr "Зарплата поточного місяця"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__date
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Date"
+msgstr "Дата"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_kanban
+msgid "Date:"
+msgstr "Дата:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__default_duration
+msgid "Default Duration (Hours)"
+msgstr "Типова тривалість (години)"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__description
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__description
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_form
+msgid "Description"
+msgstr "Опис"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__discount_rate
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__discount_percent
+msgid "Discount %"
+msgstr "Знижка %"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__discount_amount
+msgid "Discount Amount"
+msgstr "Сума знижки"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__discount_card_id
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_form
+msgid "Discount Card"
+msgstr "Дисконтна картка"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_discount_card
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_discount_cards
+msgid "Discount Cards"
+msgstr "Дисконтні картки"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+msgid "Discount:"
+msgstr "Знижка:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_product_template__display_name
+#: model:ir.model.fields,field_description:hr_gym.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Відображуване ім'я"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_class_session__status__done
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_trainer_salary_line__session_status__done
+msgid "Done"
+msgstr "Проведено"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_booking__state__draft
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__state__draft
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_trainer_salary__state__draft
+msgid "Draft"
+msgstr "Чернетка"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid "Duration"
+msgstr "Тривалість"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__duration_hours
+msgid "Duration (Hours)"
+msgstr "Тривалість (години)"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__duration_hours
+msgid "Duration Hours"
+msgstr "Години тривалості"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_type_kanban
+msgid "Duration:"
+msgstr "Тривалість:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__email
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__email
+msgid "Email"
+msgstr "Ел. пошта"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_kanban
+msgid "Email:"
+msgstr "Ел. пошта:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__session_end
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__end_datetime
+msgid "End Datetime"
+msgstr "Дата і час завершення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__end_time
+msgid "End Time"
+msgstr "Час завершення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__move_state
+msgid "Entry State"
+msgstr "Стан проведення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__final_price
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__final_price
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid "Final Price"
+msgstr "Фінальна ціна"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_follower_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_follower_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_follower_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_follower_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_follower_ids
+msgid "Followers"
+msgstr "Підписники"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_partner_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_partner_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_partner_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_partner_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Підписники (контакти)"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__activity_type_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__activity_type_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__activity_type_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__activity_type_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Іконка Font Awesome, напр. fa-tasks"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_class_type__mode__group
+msgid "Group"
+msgstr "Група"
+
+#. module: hr_gym
+#: model:res.groups,name:hr_gym.group_hr_gym_admin
+msgid "Gym Admin"
+msgstr "Адміністратор спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_booking
+msgid "Gym Booking"
+msgstr "Бронювання спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_booking_wizard
+msgid "Gym Booking Wizard"
+msgstr "Майстер бронювання спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_class_session
+msgid "Gym Class Session"
+msgstr "Заняття спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_class_type
+#: model:ir.model.fields,field_description:hr_gym.field_product_product__gym_class_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_product_template__gym_class_type_id
+msgid "Gym Class Type"
+msgstr "Тип заняття спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_client
+msgid "Gym Client"
+msgstr "Клієнт спортзалу"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_res_partner__gym_contact_role
+#: model:ir.model.fields,field_description:hr_gym.field_res_users__gym_contact_role
+msgid "Gym Contact Role"
+msgstr "Роль контакту спортзалу"
+
+#. module: hr_gym
+#: model:account.account,name:hr_gym.demo_cash_account
+msgid "Gym Demo Cash"
+msgstr "Демо каса спортзалу"
+
+#. module: hr_gym
+#: model:account.journal,name:hr_gym.demo_cash_journal
+msgid "Gym Demo Cash Journal"
+msgstr "Демо касовий журнал спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_discount_card
+msgid "Gym Discount Card"
+msgstr "Дисконтна картка спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_hall
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_form
+msgid "Gym Hall"
+msgstr "Зала спортзалу"
+
+#. module: hr_gym
+#: model:ir.module.category,name:hr_gym.module_category_hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_root
+#: model:res.groups.privilege,name:hr_gym.privilege_hr_gym
+msgid "Gym Management"
+msgstr "Управління спортзалом"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_res_partner__gym_notes
+#: model:ir.model.fields,field_description:hr_gym.field_res_users__gym_notes
+msgid "Gym Notes"
+msgstr "Нотатки спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_payment
+msgid "Gym Payment"
+msgstr "Оплата спортзалу"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_product_product__gym_price_factor
+#: model:ir.model.fields,field_description:hr_gym.field_product_template__gym_price_factor
+msgid "Gym Price Factor"
+msgstr "Коефіцієнт ціни спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_salary_wizard
+msgid "Gym Salary Wizard"
+msgstr "Майстер зарплати спортзалу"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_calendar
+msgid "Gym Schedule"
+msgstr "Розклад спортзалу"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_product_product__gym_is_service
+#: model:ir.model.fields,field_description:hr_gym.field_product_template__gym_is_service
+msgid "Gym Service"
+msgstr "Послуга спортзалу"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_graph
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_pivot
+msgid "Gym Session Analysis"
+msgstr "Аналіз занять спортзалу"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_session_document
+msgid "Gym Sessions"
+msgstr "Заняття спортзалу"
+
+#. module: hr_gym
+#: model:ir.actions.report,name:hr_gym.action_report_hr_gym_session_pdf
+msgid "Gym Sessions PDF"
+msgstr "PDF занять спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_trainer
+msgid "Gym Trainer"
+msgstr "Тренер спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_trainer_salary
+msgid "Gym Trainer Salary"
+msgstr "Зарплата тренера спортзалу"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_hr_gym_trainer_salary_line
+msgid "Gym Trainer Salary Line"
+msgstr "Рядок зарплати тренера спортзалу"
+
+#. module: hr_gym
+#: model:res.groups,name:hr_gym.group_hr_gym_user
+msgid "Gym User"
+msgstr "Користувач HR Gym"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__hall_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__hall_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__hall_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__hall_id
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Hall"
+msgstr "Зала"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_hall_load
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_hall_load
+msgid "Hall Load"
+msgstr "Завантаженість залів"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_form
+msgid "Hall name"
+msgstr "Назва зали"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_kanban
+msgid "Hall:"
+msgstr "Зала:"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_hall
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_halls
+msgid "Halls"
+msgstr "Зали"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__has_message
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__has_message
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__has_message
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__has_message
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__has_message
+msgid "Has Message"
+msgstr "Має повідомлення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__hourly_rate
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__hourly_rate
+msgid "Hourly Rate"
+msgstr "Погодинна ставка"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Hours"
+msgstr "Години"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_kanban
+msgid "Hours:"
+msgstr "Години:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__id
+#: model:ir.model.fields,field_description:hr_gym.field_product_template__id
+#: model:ir.model.fields,field_description:hr_gym.field_res_partner__id
+msgid "ID"
+msgstr "ІД"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_exception_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_exception_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_exception_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_exception_icon
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_exception_icon
+msgid "Icon"
+msgstr "Іконка"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__activity_exception_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__activity_exception_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__activity_exception_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__activity_exception_icon
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Іконка для позначення виняткової дії."
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__message_needaction
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__message_needaction
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__message_needaction
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__message_needaction
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Якщо позначено, нові повідомлення вимагають вашої уваги."
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__message_has_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__message_has_sms_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__message_has_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__message_has_sms_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__message_has_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__message_has_sms_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__message_has_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__message_has_sms_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__message_has_error
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Якщо позначено, деякі повідомлення мають помилку доставки."
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_class_type__mode__individual
+msgid "Individual"
+msgstr "Індивідуальне"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_is_follower
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_is_follower
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_is_follower
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_is_follower
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_is_follower
+msgid "Is Follower"
+msgstr "Є підписником"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__journal_id
+msgid "Journal"
+msgstr "Журнал"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__move_id
+msgid "Journal Entry"
+msgstr "Бухгалтерська проводка"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__write_uid
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__write_uid
+msgid "Last Updated by"
+msgstr "Останнє оновлення від"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__write_date
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__write_date
+msgid "Last Updated on"
+msgstr "Останнє оновлення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_res_partner__gym_client_id
+#: model:ir.model.fields,field_description:hr_gym.field_res_users__gym_client_id
+msgid "Linked Gym Client"
+msgstr "Пов'язаний клієнт HR Gym"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_res_partner__gym_trainer_id
+#: model:ir.model.fields,field_description:hr_gym.field_res_users__gym_trainer_id
+msgid "Linked Gym Trainer"
+msgstr "Пов'язаний тренер HR Gym"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_form
+msgid "Mark Attended"
+msgstr "Позначити як відвідано"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+msgid "Mark Done"
+msgstr "Позначити як проведено"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_form
+msgid "Mark Paid"
+msgstr "Позначити як оплачено"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_master
+msgid "Master Data"
+msgstr "Довідники"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__max_participants
+msgid "Max Participants"
+msgstr "Макс. учасників"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_has_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_has_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_has_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_has_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_has_error
+msgid "Message Delivery error"
+msgstr "Помилка доставки повідомлення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_ids
+msgid "Messages"
+msgstr "Повідомлення"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__method
+msgid "Method"
+msgstr "Спосіб"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_kanban
+msgid "Method:"
+msgstr "Спосіб:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__mode
+msgid "Mode"
+msgstr "Режим"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_type_kanban
+msgid "Mode:"
+msgstr "Режим:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__month
+msgid "Month"
+msgstr "Місяць"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__my_activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__my_activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__my_activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Кінцевий термін моєї активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__name
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__name
+msgid "Name"
+msgstr "Назва"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_date_deadline
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Кінцевий термін наступної активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_summary
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_summary
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_summary
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_summary
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_summary
+msgid "Next Activity Summary"
+msgstr "Короткий опис наступної активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_type_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип наступної активності"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__note
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__note
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__note
+msgid "Note"
+msgstr "Нотатка"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_needaction_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_needaction_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_needaction_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_needaction_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Кількість дій"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_has_error_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_has_error_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_has_error_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_has_error_counter
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_has_error_counter
+msgid "Number of errors"
+msgstr "Кількість помилок"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__message_needaction_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__message_needaction_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__message_needaction_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__message_needaction_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Кількість повідомлень, що вимагають дії"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__message_has_error_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__message_has_error_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__message_has_error_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__message_has_error_counter
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Кількість повідомлень з помилкою доставки"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_salary_wizard_form
+msgid "Open Salary"
+msgstr "Відкрити зарплату"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_ops
+msgid "Operations"
+msgstr "Операції"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__method__other
+#: model:ir.model.fields.selection,name:hr_gym.selection__res_partner__gym_contact_role__other
+msgid "Other"
+msgstr "Інше"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_trainer_salary__state__paid
+msgid "Paid"
+msgstr "Оплачено"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__paid_amount
+msgid "Paid Amount"
+msgstr "Сума оплати"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__paid_date
+msgid "Paid Date"
+msgstr "Дата оплати"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_form
+msgid "Payment"
+msgstr "Оплата"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__payment_date
+msgid "Payment Date"
+msgstr "Дата оплати"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_payment
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__payment_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__payment_ids
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_payments
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_form
+msgid "Payments"
+msgstr "Оплати"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__period_date
+msgid "Period Date"
+msgstr "Період Дата"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_kanban
+msgid "Period:"
+msgstr "Період:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__phone
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__phone
+msgid "Phone"
+msgstr "Телефон"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_kanban
+msgid "Phone:"
+msgstr "Телефон:"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_class_session__status__planned
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_trainer_salary_line__session_status__planned
+msgid "Planned"
+msgstr "Заплановано"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_form
+msgid "Post"
+msgstr "Провести"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__state__posted
+msgid "Posted"
+msgstr "Проведено"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__hall_price_factor
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__trainer_price_factor
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__price_factor
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__price_factor
+msgid "Price Factor"
+msgstr "Коефіцієнт ціни"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_kanban
+msgid "Price factor:"
+msgstr "Коефіцієнт ціни:"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Print History"
+msgstr "Друк історії"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+msgid "Print PDF"
+msgstr "Друк PDF"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_form
+msgid "Print Slip"
+msgstr "Друк розрахункового листа"
+
+#. module: hr_gym
+#: model:ir.model,name:hr_gym.model_product_template
+msgid "Product"
+msgstr "Товар"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_kanban
+msgid "Rate:"
+msgstr "Ставка:"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_form
+msgid "Recalculate"
+msgstr "Перерахувати"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_reports
+msgid "Reports"
+msgstr "Звіти"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__activity_user_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__activity_user_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__activity_user_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__activity_user_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__activity_user_id
+msgid "Responsible User"
+msgstr "Відповідальний користувач"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_graph
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_pivot
+msgid "Revenue"
+msgstr "Дохід"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_revenue_type
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_revenue_type
+msgid "Revenue by Class Type"
+msgstr "Дохід за типами занять"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_revenue_hall
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_revenue_hall
+msgid "Revenue by Hall"
+msgstr "Дохід за залами"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__message_has_sms_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__message_has_sms_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__message_has_sms_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__message_has_sms_error
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Помилка доставки SMS"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__salary_id
+msgid "Salary"
+msgstr "Зарплата"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_pivot
+msgid "Salary Analysis"
+msgstr "Аналіз зарплат"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__salary_ids
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Salary Records"
+msgstr "Записи зарплат"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_salary_month
+msgid "Salary by Month"
+msgstr "Зарплата за місяць"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_kanban
+msgid "Salary:"
+msgstr "Зарплата:"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_sessions
+msgid "Schedule"
+msgstr "Розклад"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__session_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking_wizard__session_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__session_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__session_id
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Session"
+msgstr "Заняття"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__session_count
+msgid "Session Count"
+msgstr "Кількість занять"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_session_schedule
+msgid "Session Schedule"
+msgstr "Розклад занять"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__session_status
+msgid "Session Status"
+msgstr "Статус заняття"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_form
+msgid "Session name"
+msgstr "Назва заняття"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_kanban
+msgid "Session:"
+msgstr "Заняття:"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_class_session
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_type__session_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__session_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__session_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__session_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__line_ids
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_client_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Sessions"
+msgstr "Заняття"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_kanban
+msgid "Sessions:"
+msgstr "Заняття:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__specialization
+msgid "Specialization"
+msgstr "Спеціалізація"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_kanban
+msgid "Specialization:"
+msgstr "Спеціалізація:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__session_start
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__start_datetime
+msgid "Start Datetime"
+msgstr "Дата і час початку"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary_line__start_time
+msgid "Start Time"
+msgstr "Час початку"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_kanban
+msgid "Start:"
+msgstr "Початок:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__state
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__state
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__state
+msgid "State"
+msgstr "Статус"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__status
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Status"
+msgstr "Статус"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__activity_state
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__activity_state
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__activity_state
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__activity_state
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Статус based on дії\n"
+"Overdue: Due дата is already passed\n"
+"Today: Активність дата is today\n"
+"Planned: Future дії."
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_booking_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_payment_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_kanban
+msgid "Status:"
+msgstr "Статус:"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__trainer_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__trainer_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__trainer_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_salary_wizard__trainer_id
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__trainer_id
+#: model:ir.model.fields.selection,name:hr_gym.selection__res_partner__gym_contact_role__trainer
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_client_history_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Trainer"
+msgstr "Тренер"
+
+#. module: hr_gym
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_report_trainer_history
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Trainer History"
+msgstr "Історія тренера"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_trainer_salary
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_salaries
+msgid "Trainer Salaries"
+msgstr "Зарплати тренерів"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_salary_month
+msgid "Trainer Salaries by Month"
+msgstr "Зарплати тренерів за місяць"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_salary_wizard_form
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_form
+msgid "Trainer Salary"
+msgstr "Зарплата тренера"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+msgid "Trainer Salary Slip"
+msgstr "Розрахунковий лист тренера"
+
+#. module: hr_gym
+#: model:ir.actions.report,name:hr_gym.action_report_hr_gym_salary_pdf
+msgid "Trainer Salary Slip PDF"
+msgstr "PDF розрахункового листа тренера"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_report_trainer_history
+msgid "Trainer Training History"
+msgstr "Історія тренувань тренера"
+
+#. module: hr_gym
+#: model:ir.actions.report,name:hr_gym.action_report_hr_gym_trainer_history_pdf
+msgid "Trainer Training History PDF"
+msgstr "PDF історії тренувань тренера"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_form
+msgid "Trainer name"
+msgstr "Ім'я тренера"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_class_session_kanban
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_kanban
+msgid "Trainer:"
+msgstr "Тренер:"
+
+#. module: hr_gym
+#: model:ir.actions.act_window,name:hr_gym.action_hr_gym_trainer
+#: model:ir.ui.menu,name:hr_gym.menu_hr_gym_trainers
+msgid "Trainers"
+msgstr "Тренери"
+
+#. module: hr_gym
+#: model:ir.model.fields.selection,name:hr_gym.selection__hr_gym_payment__method__transfer
+msgid "Transfer"
+msgstr "Переказ"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_salary_document
+#: model_terms:ir.ui.view,arch_db:hr_gym.report_hr_gym_trainer_history_document
+msgid "Type"
+msgstr "Тип"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__activity_exception_decoration
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__activity_exception_decoration
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__activity_exception_decoration
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__activity_exception_decoration
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип виняткової дії для запису."
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_hall__schedule_note
+msgid "Usage Schedule"
+msgstr "Графік використання"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__client_id
+msgid "Used for individual sessions"
+msgstr "Використовується для індивідуальних занять"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__valid_from
+msgid "Valid From"
+msgstr "Дійсна з"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_discount_card__valid_to
+msgid "Valid To"
+msgstr "Дійсна до"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+msgid "Valid from:"
+msgstr "Дійсна з:"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_discount_card_kanban
+msgid "Valid to:"
+msgstr "Дійсна до:"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_hall_form
+msgid "View Schedule"
+msgstr "Переглянути розклад"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_booking__website_message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_class_session__website_message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_client__website_message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_payment__website_message_ids
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer__website_message_ids
+msgid "Website Messages"
+msgstr "Повідомлення вебсайту"
+
+#. module: hr_gym
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_booking__website_message_ids
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_class_session__website_message_ids
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_client__website_message_ids
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_payment__website_message_ids
+#: model:ir.model.fields,help:hr_gym.field_hr_gym_trainer__website_message_ids
+msgid "Website communication history"
+msgstr "Історія комунікації на вебсайті"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__work_hours
+msgid "Work Hours"
+msgstr "Відпрацьовані години"
+
+#. module: hr_gym
+#: model_terms:ir.ui.view,arch_db:hr_gym.view_hr_gym_trainer_salary_form
+msgid "Worked Sessions"
+msgstr "Відпрацьовані заняття"
+
+#. module: hr_gym
+#: model:ir.model.fields,field_description:hr_gym.field_hr_gym_trainer_salary__year
+msgid "Year"
+msgstr "Рік"

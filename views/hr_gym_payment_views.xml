@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_payment_tree" model="ir.ui.view">
+            <field name="name">hr.gym.payment.tree</field>
+            <field name="model">hr.gym.payment</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="payment_date"/>
+                    <field name="client_id"/>
+                    <field name="booking_id"/>
+                    <field name="journal_id"/>
+                    <field name="hall_id"/>
+                    <field name="class_type_id"/>
+                    <field name="amount"/>
+                    <field name="method"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_payment_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.payment.kanban</field>
+            <field name="model">hr.gym.payment</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="payment_date"/>
+                    <field name="client_id"/>
+                    <field name="booking_id"/>
+                    <field name="amount"/>
+                    <field name="method"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="mt8">
+                                    <div>Date: <field name="payment_date"/></div>
+                                    <div>Client: <field name="client_id"/></div>
+                                    <div>Amount: <field name="amount"/></div>
+                                    <div>Method: <field name="method"/></div>
+                                    <div class="mt-2">
+                                        <t t-if="record.state.raw_value == 'draft'">
+                                            <div class="badge rounded-pill text-bg-secondary"><field name="state"/></div>
+                                        </t>
+                                        <t t-elif="record.state.raw_value == 'posted'">
+                                            <div class="badge rounded-pill text-bg-success"><field name="state"/></div>
+                                        </t>
+                                        <t t-elif="record.state.raw_value == 'cancelled'">
+                                            <div class="badge rounded-pill text-bg-danger"><field name="state"/></div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_payment_form" model="ir.ui.view">
+            <field name="name">hr.gym.payment.form</field>
+            <field name="model">hr.gym.payment</field>
+            <field name="arch" type="xml">
+                <form string="Payment">
+                    <header>
+                        <button name="action_post" type="object" string="Post" class="btn-primary"/>
+                        <button name="action_cancel" type="object" string="Cancel" class="btn-secondary"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,posted,cancelled"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="payment_date"/>
+                                <field name="client_id"/>
+                                <field name="booking_id"/>
+                                <field name="journal_id"/>
+                            </group>
+                            <group>
+                                <field name="hall_id" readonly="1"/>
+                                <field name="class_type_id" readonly="1"/>
+                                <field name="trainer_id" readonly="1"/>
+                                <field name="amount"/>
+                                <field name="method"/>
+                                <field name="move_id" readonly="1"/>
+                                <field name="move_state" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="note" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_payment_search" model="ir.ui.view">
+            <field name="name">hr.gym.payment.search</field>
+            <field name="model">hr.gym.payment</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_payment_pivot" model="ir.ui.view">
+            <field name="name">hr.gym.payment.pivot</field>
+            <field name="model">hr.gym.payment</field>
+            <field name="arch" type="xml">
+                <pivot string="Revenue">
+                    <field name="hall_id" type="row"/>
+                    <field name="class_type_id" type="col"/>
+                    <field name="amount" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_payment_graph" model="ir.ui.view">
+            <field name="name">hr.gym.payment.graph</field>
+            <field name="model">hr.gym.payment</field>
+            <field name="arch" type="xml">
+                <graph string="Revenue" type="bar">
+                    <field name="hall_id"/>
+                    <field name="amount" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_payment" model="ir.actions.act_window">
+            <field name="name">Payments</field>
+            <field name="res_model">hr.gym.payment</field>
+            <field name="view_mode">kanban,list,form,pivot,graph</field>
+            <field name="search_view_id" ref="view_hr_gym_payment_search"/>
+        </record>
+    </data>
+</odoo>

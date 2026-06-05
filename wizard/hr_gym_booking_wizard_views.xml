@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_booking_wizard_form" model="ir.ui.view">
+            <field name="name">hr.gym.booking.wizard.form</field>
+            <field name="model">hr.gym.booking.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Book Client">
+                    <group>
+                        <field name="session_id" readonly="1"/>
+                        <field name="client_id"/>
+                        <field name="note"/>
+                    </group>
+                    <footer>
+                        <button name="action_book" type="object" string="Create Booking" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

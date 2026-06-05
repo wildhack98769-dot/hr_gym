@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_hr_gym" model="ir.module.category">
+            <field name="name">Gym Management</field>
+            <field name="sequence">25</field>
+        </record>
+
+        <record id="privilege_hr_gym" model="res.groups.privilege">
+            <field name="name">Gym Management</field>
+            <field name="category_id" ref="module_category_hr_gym"/>
+        </record>
+
+        <record id="group_hr_gym_user" model="res.groups">
+            <field name="name">Gym User</field>
+            <field name="privilege_id" ref="privilege_hr_gym"/>
+        </record>
+
+        <record id="group_hr_gym_admin" model="res.groups">
+            <field name="name">Gym Admin</field>
+            <field name="privilege_id" ref="privilege_hr_gym"/>
+            <field name="implied_ids" eval="[(4, ref('group_hr_gym_user'))]"/>
+        </record>
+    </data>
+</odoo>

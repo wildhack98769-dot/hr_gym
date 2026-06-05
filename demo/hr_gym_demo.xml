@@ -1,0 +1,1139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_hall_root" model="hr.gym.hall">
+            <field name="name">Training Zone</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/holls/TrainingZone.webp"/>
+            <field name="capacity">0</field>
+            <field name="price_factor">1.0</field>
+            <field name="active">True</field>
+        </record>
+        <record id="demo_hall_yoga" model="hr.gym.hall">
+            <field name="name">Yoga Hall</field>
+            <field name="parent_id" ref="demo_hall_root"/>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/holls/yoga.jpg"/>
+            <field name="description">Quiet space for yoga and stretching.</field>
+            <field name="capacity">12</field>
+            <field name="price_factor">1.0</field>
+        </record>
+        <record id="demo_hall_cardio" model="hr.gym.hall">
+            <field name="name">Cardio Hall</field>
+            <field name="parent_id" ref="demo_hall_root"/>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/holls/kardio.jpg"/>
+            <field name="description">Space for cardio and endurance classes.</field>
+            <field name="capacity">18</field>
+            <field name="price_factor">1.0</field>
+        </record>
+        <record id="demo_hall_boxing" model="hr.gym.hall">
+            <field name="name">Boxing Hall</field>
+            <field name="parent_id" ref="demo_hall_root"/>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/holls/boxing.jpg"/>
+            <field name="description">Ring and pads for boxing sessions.</field>
+            <field name="capacity">10</field>
+            <field name="price_factor">1.0</field>
+        </record>
+
+        <record id="demo_class_type_root" model="hr.gym.class.type">
+            <field name="name">Training Classes</field>
+            <field name="mode">group</field>
+            <field name="base_price">0.0</field>
+            <field name="default_duration">1.0</field>
+        </record>
+        <record id="demo_class_type_yoga" model="hr.gym.class.type">
+            <field name="name">Group Yoga</field>
+            <field name="parent_id" ref="demo_class_type_root"/>
+            <field name="mode">group</field>
+            <field name="base_price">120.0</field>
+            <field name="default_duration">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_yoga'), ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_class_type_cardio" model="hr.gym.class.type">
+            <field name="name">Cardio Blast</field>
+            <field name="parent_id" ref="demo_class_type_root"/>
+            <field name="mode">group</field>
+            <field name="base_price">150.0</field>
+            <field name="default_duration">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_class_type_boxing" model="hr.gym.class.type">
+            <field name="name">Personal Boxing</field>
+            <field name="parent_id" ref="demo_class_type_root"/>
+            <field name="mode">individual</field>
+            <field name="base_price">200.0</field>
+            <field name="default_duration">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_boxing')])]"/>
+        </record>
+
+        <record id="demo_discount_white" model="hr.gym.discount.card">
+            <field name="name">White Card</field>
+            <field name="discount_percent">0.0</field>
+            <field name="condition_text">Base membership card.</field>
+            <field name="valid_from">2026-01-01</field>
+            <field name="valid_to">2026-12-31</field>
+            <field name="class_type_ids" eval="[(6, 0, [ref('demo_class_type_yoga'), ref('demo_class_type_cardio'), ref('demo_class_type_boxing')])]"/>
+        </record>
+        <record id="demo_discount_silver" model="hr.gym.discount.card">
+            <field name="name">Silver Card</field>
+            <field name="discount_percent">10.0</field>
+            <field name="condition_text">Issued after 10 visits.</field>
+            <field name="valid_from">2026-01-01</field>
+            <field name="valid_to">2026-12-31</field>
+            <field name="class_type_ids" eval="[(6, 0, [ref('demo_class_type_yoga'), ref('demo_class_type_cardio')])]"/>
+        </record>
+        <record id="demo_discount_gold" model="hr.gym.discount.card">
+            <field name="name">Gold Card</field>
+            <field name="discount_percent">20.0</field>
+            <field name="condition_text">Premium loyalty card.</field>
+            <field name="valid_from">2026-01-01</field>
+            <field name="valid_to">2026-12-31</field>
+            <field name="class_type_ids" eval="[(6, 0, [ref('demo_class_type_yoga'), ref('demo_class_type_cardio'), ref('demo_class_type_boxing')])]"/>
+        </record>
+
+        <record id="demo_trainer_anna" model="hr.gym.trainer">
+            <field name="name">Anna Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t0.jpg"/>
+            <field name="phone">+380500000001</field>
+            <field name="email">anna@example.com</field>
+            <field name="specialization">Yoga</field>
+            <field name="hourly_rate">120.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_yoga'), ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_trainer_boris" model="hr.gym.trainer">
+            <field name="name">Boris Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t1.webp"/>
+            <field name="phone">+380500000002</field>
+            <field name="email">boris@example.com</field>
+            <field name="specialization">Cardio</field>
+            <field name="hourly_rate">150.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_trainer_clara" model="hr.gym.trainer">
+            <field name="name">Clara Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t2.jpg"/>
+            <field name="phone">+380500000003</field>
+            <field name="email">clara@example.com</field>
+            <field name="specialization">Boxing</field>
+            <field name="hourly_rate">180.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_boxing')])]"/>
+        </record>
+
+        <record id="demo_client_alice" model="hr.gym.client">
+            <field name="name">Alice Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f0.jpg"/>
+            <field name="phone">+380600000001</field>
+            <field name="email">alice@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_bob" model="hr.gym.client">
+            <field name="name">Bob Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m0.png"/>
+            <field name="phone">+380600000002</field>
+            <field name="email">bob@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_carol" model="hr.gym.client">
+            <field name="name">Carol Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f1.jpg"/>
+            <field name="phone">+380600000003</field>
+            <field name="email">carol@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_trainer_dana" model="hr.gym.trainer">
+            <field name="name">Dana Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t3.jpg"/>
+            <field name="phone">+380500000004</field>
+            <field name="email">dana@example.com</field>
+            <field name="specialization">Pilates</field>
+            <field name="hourly_rate">125.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_yoga'), ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_trainer_ethan" model="hr.gym.trainer">
+            <field name="name">Ethan Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t4.webp"/>
+            <field name="phone">+380500000005</field>
+            <field name="email">ethan@example.com</field>
+            <field name="specialization">Strength</field>
+            <field name="hourly_rate">140.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_trainer_fatima" model="hr.gym.trainer">
+            <field name="name">Fatima Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t5.webp"/>
+            <field name="phone">+380500000006</field>
+            <field name="email">fatima@example.com</field>
+            <field name="specialization">Stretching</field>
+            <field name="hourly_rate">135.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_yoga'), ref('demo_hall_cardio')])]"/>
+        </record>
+        <record id="demo_trainer_george" model="hr.gym.trainer">
+            <field name="name">George Coach</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/trainers/t6.jpg"/>
+            <field name="phone">+380500000007</field>
+            <field name="email">george@example.com</field>
+            <field name="specialization">Conditioning</field>
+            <field name="hourly_rate">155.0</field>
+            <field name="price_factor">1.0</field>
+            <field name="hall_ids" eval="[(6, 0, [ref('demo_hall_yoga'), ref('demo_hall_cardio'), ref('demo_hall_boxing')])]"/>
+        </record>
+
+        <record id="demo_client_dmytro" model="hr.gym.client">
+            <field name="name">Dmytro Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m1.webp"/>
+            <field name="phone">+380600000004</field>
+            <field name="email">dmytro@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_olena" model="hr.gym.client">
+            <field name="name">Olena Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f2.jpg"/>
+            <field name="phone">+380600000005</field>
+            <field name="email">olena@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_fedir" model="hr.gym.client">
+            <field name="name">Fedir Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m2.png"/>
+            <field name="phone">+380600000006</field>
+            <field name="email">fedir@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_client_halyna" model="hr.gym.client">
+            <field name="name">Halyna Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f3.jpg"/>
+            <field name="phone">+380600000007</field>
+            <field name="email">halyna@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_ihor" model="hr.gym.client">
+            <field name="name">Ihor Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m3.jpg"/>
+            <field name="phone">+380600000008</field>
+            <field name="email">ihor@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_julia" model="hr.gym.client">
+            <field name="name">Julia Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f4.png"/>
+            <field name="phone">+380600000009</field>
+            <field name="email">julia@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_client_kostiantyn" model="hr.gym.client">
+            <field name="name">Kostiantyn Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m4.webp"/>
+            <field name="phone">+380600000010</field>
+            <field name="email">kostiantyn@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_larysa" model="hr.gym.client">
+            <field name="name">Larysa Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f5.jpg"/>
+            <field name="phone">+380600000011</field>
+            <field name="email">larysa@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_maksym" model="hr.gym.client">
+            <field name="name">Maksym Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m5.jpg"/>
+            <field name="phone">+380600000012</field>
+            <field name="email">maksym@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_client_nadiia" model="hr.gym.client">
+            <field name="name">Nadiia Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f6.jpg"/>
+            <field name="phone">+380600000013</field>
+            <field name="email">nadiia@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_oleh" model="hr.gym.client">
+            <field name="name">Oleh Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m6.jpg"/>
+            <field name="phone">+380600000014</field>
+            <field name="email">oleh@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_petro" model="hr.gym.client">
+            <field name="name">Petro Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m7.jpg"/>
+            <field name="phone">+380600000015</field>
+            <field name="email">petro@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_client_roman" model="hr.gym.client">
+            <field name="name">Roman Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m8.png"/>
+            <field name="phone">+380600000016</field>
+            <field name="email">roman@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_svitlana" model="hr.gym.client">
+            <field name="name">Svitlana Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f7.jpg"/>
+            <field name="phone">+380600000017</field>
+            <field name="email">svitlana@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_taras" model="hr.gym.client">
+            <field name="name">Taras Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m9.jpg"/>
+            <field name="phone">+380600000018</field>
+            <field name="email">taras@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_client_uliana" model="hr.gym.client">
+            <field name="name">Uliana Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f8.jpeg"/>
+            <field name="phone">+380600000019</field>
+            <field name="email">uliana@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_vlad" model="hr.gym.client">
+            <field name="name">Vlad Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m0.png"/>
+            <field name="phone">+380600000020</field>
+            <field name="email">vlad@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+        <record id="demo_client_yaryna" model="hr.gym.client">
+            <field name="name">Yaryna Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f9.jpg"/>
+            <field name="phone">+380600000021</field>
+            <field name="email">yaryna@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_white"/>
+        </record>
+        <record id="demo_client_zoryana" model="hr.gym.client">
+            <field name="name">Zoryana Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/f0.jpg"/>
+            <field name="phone">+380600000022</field>
+            <field name="email">zoryana@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_silver"/>
+        </record>
+        <record id="demo_client_artem" model="hr.gym.client">
+            <field name="name">Artem Member</field>
+            <field name="image_1920" type="base64" file="hr_gym/static/description/clients/m1.webp"/>
+            <field name="phone">+380600000023</field>
+            <field name="email">artem@example.com</field>
+            <field name="discount_card_id" ref="demo_discount_gold"/>
+        </record>
+
+        <record id="demo_cash_account" model="account.account">
+            <field name="code">910001</field>
+            <field name="name">Gym Demo Cash</field>
+            <field name="account_type">asset_cash</field>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        </record>
+        <record id="demo_cash_journal" model="account.journal">
+            <field name="name">Gym Demo Cash Journal</field>
+            <field name="type">cash</field>
+            <field name="code">GDC</field>
+            <field name="default_account_id" ref="demo_cash_account"/>
+        </record>
+
+        <record id="demo_session_yoga" model="hr.gym.class.session">
+            <field name="name">Yoga Morning</field>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="trainer_id" ref="demo_trainer_anna"/>
+            <field name="start_datetime">2026-01-05 09:00:00</field>
+            <field name="end_datetime">2026-01-05 10:00:00</field>
+            <field name="max_participants">12</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_cardio" model="hr.gym.class.session">
+            <field name="name">Cardio Evening</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_boris"/>
+            <field name="start_datetime">2026-01-06 18:00:00</field>
+            <field name="end_datetime">2026-01-06 19:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_boxing" model="hr.gym.class.session">
+            <field name="name">Boxing Private</field>
+            <field name="class_type_id" ref="demo_class_type_boxing"/>
+            <field name="hall_id" ref="demo_hall_boxing"/>
+            <field name="trainer_id" ref="demo_trainer_clara"/>
+            <field name="client_id" ref="demo_client_carol"/>
+            <field name="start_datetime">2026-01-07 11:00:00</field>
+            <field name="end_datetime">2026-01-07 12:00:00</field>
+            <field name="max_participants">1</field>
+            <field name="status">done</field>
+        </record>
+
+        <record id="demo_booking_yoga" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_yoga"/>
+            <field name="client_id" ref="demo_client_alice"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_cardio" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_cardio"/>
+            <field name="client_id" ref="demo_client_bob"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_boxing" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_boxing"/>
+            <field name="client_id" ref="demo_client_carol"/>
+            <field name="state">attended</field>
+        </record>
+
+        <record id="demo_payment_yoga" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_alice"/>
+            <field name="booking_id" ref="demo_booking_yoga"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="amount">108.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_cardio" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_bob"/>
+            <field name="booking_id" ref="demo_booking_cardio"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="amount">135.0</field>
+            <field name="method">card</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_boxing" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_carol"/>
+            <field name="booking_id" ref="demo_booking_boxing"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="amount">160.0</field>
+            <field name="method">transfer</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_salary_anna" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_anna"/>
+            <field name="year">2026</field>
+            <field name="month">1</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_boris" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_boris"/>
+            <field name="year">2026</field>
+            <field name="month">1</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_clara" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_clara"/>
+            <field name="year">2026</field>
+            <field name="month">1</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_salary_line_anna" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_anna"/>
+            <field name="session_id" ref="demo_session_yoga"/>
+            <field name="date">2026-01-05</field>
+            <field name="start_time">2026-01-05 09:00:00</field>
+            <field name="end_time">2026-01-05 10:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="client_count">1</field>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_boris" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_boris"/>
+            <field name="session_id" ref="demo_session_cardio"/>
+            <field name="date">2026-01-06</field>
+            <field name="start_time">2026-01-06 18:00:00</field>
+            <field name="end_time">2026-01-06 19:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="client_count">1</field>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_clara" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_clara"/>
+            <field name="session_id" ref="demo_session_boxing"/>
+            <field name="date">2026-01-07</field>
+            <field name="start_time">2026-01-07 11:00:00</field>
+            <field name="end_time">2026-01-07 12:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_boxing"/>
+            <field name="class_type_id" ref="demo_class_type_boxing"/>
+            <field name="client_count">1</field>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+
+        <record id="demo_session_june_01_done" model="hr.gym.class.session">
+            <field name="name">June Yoga Opening</field>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="trainer_id" ref="demo_trainer_anna"/>
+            <field name="start_datetime">2026-06-01 09:00:00</field>
+            <field name="end_datetime">2026-06-01 10:00:00</field>
+            <field name="max_participants">12</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_june_01_planned" model="hr.gym.class.session">
+            <field name="name">June Cardio Preview</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_george"/>
+            <field name="start_datetime">2026-06-01 18:00:00</field>
+            <field name="end_datetime">2026-06-01 19:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">planned</field>
+        </record>
+        <record id="demo_session_june_02_done" model="hr.gym.class.session">
+            <field name="name">June Cardio Power</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_boris"/>
+            <field name="start_datetime">2026-06-02 09:00:00</field>
+            <field name="end_datetime">2026-06-02 10:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_june_02_planned" model="hr.gym.class.session">
+            <field name="name">June Yoga Preview</field>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="trainer_id" ref="demo_trainer_anna"/>
+            <field name="start_datetime">2026-06-02 18:00:00</field>
+            <field name="end_datetime">2026-06-02 19:00:00</field>
+            <field name="max_participants">12</field>
+            <field name="status">planned</field>
+        </record>
+        <record id="demo_session_june_03_done" model="hr.gym.class.session">
+            <field name="name">June Yoga Core</field>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="trainer_id" ref="demo_trainer_dana"/>
+            <field name="start_datetime">2026-06-03 09:00:00</field>
+            <field name="end_datetime">2026-06-03 10:00:00</field>
+            <field name="max_participants">12</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_june_03_planned" model="hr.gym.class.session">
+            <field name="name">June Cardio Prep</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_dana"/>
+            <field name="start_datetime">2026-06-03 18:00:00</field>
+            <field name="end_datetime">2026-06-03 19:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">planned</field>
+        </record>
+        <record id="demo_session_june_04_done" model="hr.gym.class.session">
+            <field name="name">June Cardio Burn</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_ethan"/>
+            <field name="start_datetime">2026-06-04 09:00:00</field>
+            <field name="end_datetime">2026-06-04 10:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_june_04_planned" model="hr.gym.class.session">
+            <field name="name">June Yoga Reset</field>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="trainer_id" ref="demo_trainer_ethan"/>
+            <field name="start_datetime">2026-06-04 18:00:00</field>
+            <field name="end_datetime">2026-06-04 19:00:00</field>
+            <field name="max_participants">12</field>
+            <field name="status">planned</field>
+        </record>
+        <record id="demo_session_june_05_done" model="hr.gym.class.session">
+            <field name="name">June Yoga Finish</field>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="trainer_id" ref="demo_trainer_fatima"/>
+            <field name="start_datetime">2026-06-05 09:00:00</field>
+            <field name="end_datetime">2026-06-05 10:00:00</field>
+            <field name="max_participants">12</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_june_05_planned" model="hr.gym.class.session">
+            <field name="name">June Cardio Close</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_george"/>
+            <field name="start_datetime">2026-06-05 18:00:00</field>
+            <field name="end_datetime">2026-06-05 19:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">planned</field>
+        </record>
+        <record id="demo_session_june_03_clara_done" model="hr.gym.class.session">
+            <field name="name">June Boxing Clinic</field>
+            <field name="class_type_id" ref="demo_class_type_boxing"/>
+            <field name="hall_id" ref="demo_hall_boxing"/>
+            <field name="trainer_id" ref="demo_trainer_clara"/>
+            <field name="client_id" ref="demo_client_carol"/>
+            <field name="start_datetime">2026-06-03 12:00:00</field>
+            <field name="end_datetime">2026-06-03 13:00:00</field>
+            <field name="max_participants">1</field>
+            <field name="status">done</field>
+        </record>
+        <record id="demo_session_june_05_george_done" model="hr.gym.class.session">
+            <field name="name">June Conditioning Finale</field>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="trainer_id" ref="demo_trainer_george"/>
+            <field name="start_datetime">2026-06-05 12:00:00</field>
+            <field name="end_datetime">2026-06-05 13:00:00</field>
+            <field name="max_participants">18</field>
+            <field name="status">done</field>
+        </record>
+
+        <record id="demo_booking_june_01_dmytro" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_01_done"/>
+            <field name="client_id" ref="demo_client_dmytro"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_01_olena" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_01_done"/>
+            <field name="client_id" ref="demo_client_olena"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_01_fedir" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_01_done"/>
+            <field name="client_id" ref="demo_client_fedir"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_01_halyna" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_01_done"/>
+            <field name="client_id" ref="demo_client_halyna"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_01_planned" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_01_planned"/>
+            <field name="client_id" ref="demo_client_alice"/>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="demo_booking_june_01_cancelled" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_01_planned"/>
+            <field name="client_id" ref="demo_client_bob"/>
+            <field name="state">cancelled</field>
+        </record>
+
+        <record id="demo_booking_june_02_ihor" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_02_done"/>
+            <field name="client_id" ref="demo_client_ihor"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_02_julia" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_02_done"/>
+            <field name="client_id" ref="demo_client_julia"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_02_kostiantyn" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_02_done"/>
+            <field name="client_id" ref="demo_client_kostiantyn"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_02_larysa" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_02_done"/>
+            <field name="client_id" ref="demo_client_larysa"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_02_planned" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_02_planned"/>
+            <field name="client_id" ref="demo_client_bob"/>
+            <field name="state">confirmed</field>
+        </record>
+
+        <record id="demo_booking_june_03_maksym" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_03_done"/>
+            <field name="client_id" ref="demo_client_maksym"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_03_nadiia" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_03_done"/>
+            <field name="client_id" ref="demo_client_nadiia"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_03_oleh" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_03_done"/>
+            <field name="client_id" ref="demo_client_oleh"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_03_petro" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_03_done"/>
+            <field name="client_id" ref="demo_client_petro"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_03_planned" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_03_planned"/>
+            <field name="client_id" ref="demo_client_carol"/>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="demo_booking_june_03_clara" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_03_clara_done"/>
+            <field name="client_id" ref="demo_client_carol"/>
+            <field name="state">attended</field>
+        </record>
+
+        <record id="demo_booking_june_04_roman" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_04_done"/>
+            <field name="client_id" ref="demo_client_roman"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_04_svitlana" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_04_done"/>
+            <field name="client_id" ref="demo_client_svitlana"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_04_taras" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_04_done"/>
+            <field name="client_id" ref="demo_client_taras"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_04_uliana" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_04_done"/>
+            <field name="client_id" ref="demo_client_uliana"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_04_planned" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_04_planned"/>
+            <field name="client_id" ref="demo_client_dmytro"/>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="demo_booking_june_04_draft" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_04_planned"/>
+            <field name="client_id" ref="demo_client_artem"/>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_booking_june_05_vlad" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_done"/>
+            <field name="client_id" ref="demo_client_vlad"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_yaryna" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_done"/>
+            <field name="client_id" ref="demo_client_yaryna"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_zoryana" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_done"/>
+            <field name="client_id" ref="demo_client_zoryana"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_artem" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_done"/>
+            <field name="client_id" ref="demo_client_artem"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_planned" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_planned"/>
+            <field name="client_id" ref="demo_client_ihor"/>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="demo_booking_june_05_george_roman" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_george_done"/>
+            <field name="client_id" ref="demo_client_roman"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_george_svitlana" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_george_done"/>
+            <field name="client_id" ref="demo_client_svitlana"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_george_yaryna" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_george_done"/>
+            <field name="client_id" ref="demo_client_yaryna"/>
+            <field name="state">attended</field>
+        </record>
+        <record id="demo_booking_june_05_george_zoryana" model="hr.gym.booking">
+            <field name="session_id" ref="demo_session_june_05_george_done"/>
+            <field name="client_id" ref="demo_client_zoryana"/>
+            <field name="state">attended</field>
+        </record>
+
+        <record id="demo_payment_june_01_dmytro" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_dmytro"/>
+            <field name="booking_id" ref="demo_booking_june_01_dmytro"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-01</field>
+            <field name="amount">108.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_01_olena" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_olena"/>
+            <field name="booking_id" ref="demo_booking_june_01_olena"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-01</field>
+            <field name="amount">96.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_01_fedir" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_fedir"/>
+            <field name="booking_id" ref="demo_booking_june_01_fedir"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-01</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_01_halyna" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_halyna"/>
+            <field name="booking_id" ref="demo_booking_june_01_halyna"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-01</field>
+            <field name="amount">108.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_01_cancelled" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_bob"/>
+            <field name="booking_id" ref="demo_booking_june_01_cancelled"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-01</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">cancelled</field>
+        </record>
+
+        <record id="demo_payment_june_02_ihor" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_ihor"/>
+            <field name="booking_id" ref="demo_booking_june_02_ihor"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-02</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_02_julia" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_julia"/>
+            <field name="booking_id" ref="demo_booking_june_02_julia"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-02</field>
+            <field name="amount">150.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_02_kostiantyn" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_kostiantyn"/>
+            <field name="booking_id" ref="demo_booking_june_02_kostiantyn"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-02</field>
+            <field name="amount">135.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_02_larysa" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_larysa"/>
+            <field name="booking_id" ref="demo_booking_june_02_larysa"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-02</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_payment_june_03_maksym" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_maksym"/>
+            <field name="booking_id" ref="demo_booking_june_03_maksym"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-03</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_03_nadiia" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_nadiia"/>
+            <field name="booking_id" ref="demo_booking_june_03_nadiia"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-03</field>
+            <field name="amount">108.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_03_oleh" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_oleh"/>
+            <field name="booking_id" ref="demo_booking_june_03_oleh"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-03</field>
+            <field name="amount">96.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_03_petro" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_petro"/>
+            <field name="booking_id" ref="demo_booking_june_03_petro"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-03</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_payment_june_04_roman" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_roman"/>
+            <field name="booking_id" ref="demo_booking_june_04_roman"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-04</field>
+            <field name="amount">135.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_04_svitlana" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_svitlana"/>
+            <field name="booking_id" ref="demo_booking_june_04_svitlana"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-04</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_04_taras" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_taras"/>
+            <field name="booking_id" ref="demo_booking_june_04_taras"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-04</field>
+            <field name="amount">150.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_04_uliana" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_uliana"/>
+            <field name="booking_id" ref="demo_booking_june_04_uliana"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-04</field>
+            <field name="amount">135.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_04_draft" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_artem"/>
+            <field name="booking_id" ref="demo_booking_june_04_draft"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-04</field>
+            <field name="amount">96.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_payment_june_05_vlad" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_vlad"/>
+            <field name="booking_id" ref="demo_booking_june_05_vlad"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">96.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_yaryna" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_yaryna"/>
+            <field name="booking_id" ref="demo_booking_june_05_yaryna"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_zoryana" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_zoryana"/>
+            <field name="booking_id" ref="demo_booking_june_05_zoryana"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">108.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_artem" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_artem"/>
+            <field name="booking_id" ref="demo_booking_june_05_artem"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">96.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_george_roman" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_roman"/>
+            <field name="booking_id" ref="demo_booking_june_05_george_roman"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">135.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_george_svitlana" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_svitlana"/>
+            <field name="booking_id" ref="demo_booking_june_05_george_svitlana"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">120.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_george_yaryna" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_yaryna"/>
+            <field name="booking_id" ref="demo_booking_june_05_george_yaryna"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">150.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_payment_june_05_george_zoryana" model="hr.gym.payment">
+            <field name="client_id" ref="demo_client_zoryana"/>
+            <field name="booking_id" ref="demo_booking_june_05_george_zoryana"/>
+            <field name="journal_id" ref="demo_cash_journal"/>
+            <field name="payment_date">2026-06-05</field>
+            <field name="amount">135.0</field>
+            <field name="method">cash</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_salary_june_anna" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_anna"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_june_boris" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_boris"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_june_dana" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_dana"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_june_ethan" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_ethan"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_june_fatima" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_fatima"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_june_clara" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_clara"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_salary_june_george" model="hr.gym.trainer.salary">
+            <field name="trainer_id" ref="demo_trainer_george"/>
+            <field name="year">2026</field>
+            <field name="month">6</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_salary_line_june_anna" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_anna"/>
+            <field name="session_id" ref="demo_session_june_01_done"/>
+            <field name="date">2026-06-01</field>
+            <field name="start_time">2026-06-01 09:00:00</field>
+            <field name="end_time">2026-06-01 10:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="client_count">4</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_dmytro'), ref('demo_client_olena'), ref('demo_client_fedir'), ref('demo_client_halyna')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_june_boris" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_boris"/>
+            <field name="session_id" ref="demo_session_june_02_done"/>
+            <field name="date">2026-06-02</field>
+            <field name="start_time">2026-06-02 09:00:00</field>
+            <field name="end_time">2026-06-02 10:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="client_count">4</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_ihor'), ref('demo_client_julia'), ref('demo_client_kostiantyn'), ref('demo_client_larysa')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_june_dana" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_dana"/>
+            <field name="session_id" ref="demo_session_june_03_done"/>
+            <field name="date">2026-06-03</field>
+            <field name="start_time">2026-06-03 09:00:00</field>
+            <field name="end_time">2026-06-03 10:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="client_count">4</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_maksym'), ref('demo_client_nadiia'), ref('demo_client_oleh'), ref('demo_client_petro')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_june_ethan" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_ethan"/>
+            <field name="session_id" ref="demo_session_june_04_done"/>
+            <field name="date">2026-06-04</field>
+            <field name="start_time">2026-06-04 09:00:00</field>
+            <field name="end_time">2026-06-04 10:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="client_count">4</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_roman'), ref('demo_client_svitlana'), ref('demo_client_taras'), ref('demo_client_uliana')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_june_fatima" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_fatima"/>
+            <field name="session_id" ref="demo_session_june_05_done"/>
+            <field name="date">2026-06-05</field>
+            <field name="start_time">2026-06-05 09:00:00</field>
+            <field name="end_time">2026-06-05 10:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_yoga"/>
+            <field name="class_type_id" ref="demo_class_type_yoga"/>
+            <field name="client_count">4</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_vlad'), ref('demo_client_yaryna'), ref('demo_client_zoryana'), ref('demo_client_artem')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_june_clara" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_clara"/>
+            <field name="session_id" ref="demo_session_june_03_clara_done"/>
+            <field name="date">2026-06-03</field>
+            <field name="start_time">2026-06-03 12:00:00</field>
+            <field name="end_time">2026-06-03 13:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_boxing"/>
+            <field name="class_type_id" ref="demo_class_type_boxing"/>
+            <field name="client_count">1</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_carol')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+        <record id="demo_salary_line_june_george" model="hr.gym.trainer.salary.line">
+            <field name="salary_id" ref="demo_salary_june_george"/>
+            <field name="session_id" ref="demo_session_june_05_george_done"/>
+            <field name="date">2026-06-05</field>
+            <field name="start_time">2026-06-05 12:00:00</field>
+            <field name="end_time">2026-06-05 13:00:00</field>
+            <field name="duration_hours">1.0</field>
+            <field name="hall_id" ref="demo_hall_cardio"/>
+            <field name="class_type_id" ref="demo_class_type_cardio"/>
+            <field name="client_count">4</field>
+            <field name="client_ids" eval="[(6, 0, [ref('demo_client_roman'), ref('demo_client_svitlana'), ref('demo_client_yaryna'), ref('demo_client_zoryana')])]"/>
+            <field name="session_status">done</field>
+            <field name="counted_in_salary">True</field>
+        </record>
+    </data>
+</odoo>

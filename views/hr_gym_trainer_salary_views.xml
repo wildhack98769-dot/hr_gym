@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_trainer_salary_tree" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.salary.tree</field>
+            <field name="model">hr.gym.trainer.salary</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="trainer_id"/>
+                    <field name="year"/>
+                    <field name="month"/>
+                    <field name="work_hours"/>
+                    <field name="hourly_rate"/>
+                    <field name="amount"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_salary_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.salary.kanban</field>
+            <field name="model">hr.gym.trainer.salary</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="trainer_id"/>
+                    <field name="year"/>
+                    <field name="month"/>
+                    <field name="work_hours"/>
+                    <field name="amount"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="mt8">
+                                    <div>Trainer: <field name="trainer_id"/></div>
+                                    <div>Period: <field name="month"/>/<field name="year"/></div>
+                                    <div>Hours: <field name="work_hours"/></div>
+                                    <div>Amount: <field name="amount"/></div>
+                                    <div class="mt-2">
+                                        <t t-if="record.state.raw_value == 'draft'">
+                                            <div class="badge rounded-pill text-bg-secondary"><field name="state"/></div>
+                                        </t>
+                                        <t t-elif="record.state.raw_value == 'paid'">
+                                            <div class="badge rounded-pill text-bg-success"><field name="state"/></div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_salary_form" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.salary.form</field>
+            <field name="model">hr.gym.trainer.salary</field>
+            <field name="arch" type="xml">
+                <form string="Trainer Salary">
+                    <header>
+                        <button name="action_compute_lines" type="object" string="Recalculate" class="btn-primary"/>
+                        <button name="action_mark_paid" type="object" string="Mark Paid" class="btn-success"/>
+                        <button name="%(action_report_hr_gym_salary_pdf)d" type="action" string="Print Slip" class="btn-secondary"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,paid"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="trainer_id"/>
+                                <field name="year"/>
+                                <field name="month"/>
+                            </group>
+                            <group>
+                                <field name="work_hours" readonly="1"/>
+                                <field name="hourly_rate" readonly="1"/>
+                                <field name="amount" readonly="1"/>
+                                <field name="paid_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Worked Sessions">
+                                <field name="line_ids">
+                                    <list>
+                                        <field name="date"/>
+                                        <field name="session_id"/>
+                                        <field name="start_time"/>
+                                        <field name="end_time"/>
+                                        <field name="duration_hours"/>
+                                        <field name="hall_id"/>
+                                        <field name="class_type_id"/>
+                                        <field name="client_count"/>
+                                        <field name="counted_in_salary"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_salary_search" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.salary.search</field>
+            <field name="model">hr.gym.trainer.salary</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_trainer_salary_pivot" model="ir.ui.view">
+            <field name="name">hr.gym.trainer.salary.pivot</field>
+            <field name="model">hr.gym.trainer.salary</field>
+            <field name="arch" type="xml">
+                <pivot string="Salary Analysis">
+                    <field name="trainer_id" type="row"/>
+                    <field name="month" type="col"/>
+                    <field name="work_hours" type="measure"/>
+                    <field name="amount" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_trainer_salary" model="ir.actions.act_window">
+            <field name="name">Trainer Salaries</field>
+            <field name="res_model">hr.gym.trainer.salary</field>
+            <field name="view_mode">kanban,list,form,pivot</field>
+            <field name="search_view_id" ref="view_hr_gym_trainer_salary_search"/>
+        </record>
+    </data>
+</odoo>

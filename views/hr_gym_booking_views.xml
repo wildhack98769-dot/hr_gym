@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_gym_booking_tree" model="ir.ui.view">
+            <field name="name">hr.gym.booking.tree</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="session_id"/>
+                    <field name="client_id"/>
+                    <field name="state"/>
+                    <field name="final_price"/>
+                    <field name="paid_amount"/>
+                    <field name="balance"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_booking_kanban" model="ir.ui.view">
+            <field name="name">hr.gym.booking.kanban</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="session_id"/>
+                    <field name="client_id"/>
+                    <field name="state"/>
+                    <field name="final_price"/>
+                    <field name="paid_amount"/>
+                    <field name="balance"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="mt8">
+                                    <div>Session: <field name="session_id"/></div>
+                                    <div>Client: <field name="client_id"/></div>
+                                    <div>Amount: <field name="final_price"/></div>
+                                    <div class="mt-2">
+                                        <t t-if="record.state.raw_value == 'draft'">
+                                            <div class="badge rounded-pill text-bg-secondary"><field name="state"/></div>
+                                        </t>
+                                        <t t-elif="record.state.raw_value == 'confirmed'">
+                                            <div class="badge rounded-pill text-bg-primary"><field name="state"/></div>
+                                        </t>
+                                        <t t-elif="record.state.raw_value == 'attended'">
+                                            <div class="badge rounded-pill text-bg-success"><field name="state"/></div>
+                                        </t>
+                                        <t t-elif="record.state.raw_value == 'cancelled'">
+                                            <div class="badge rounded-pill text-bg-danger"><field name="state"/></div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_booking_form" model="ir.ui.view">
+            <field name="name">hr.gym.booking.form</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="arch" type="xml">
+                <form string="Booking">
+                    <header>
+                        <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                        <button name="action_mark_attended" type="object" string="Mark Attended" class="btn-success"/>
+                        <button name="action_cancel" type="object" string="Cancel" class="btn-secondary"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,attended,cancelled"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="session_id"/>
+                                <field name="client_id"/>
+                                <field name="hall_id" readonly="1"/>
+                                <field name="class_type_id" readonly="1"/>
+                                <field name="trainer_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="session_start" readonly="1"/>
+                                <field name="session_end" readonly="1"/>
+                                <field name="price_before_discount" readonly="1"/>
+                                <field name="discount_rate" readonly="1"/>
+                                <field name="discount_amount" readonly="1"/>
+                                <field name="final_price" readonly="1"/>
+                                <field name="paid_amount" readonly="1"/>
+                                <field name="balance" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Payments">
+                                <field name="payment_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="payment_date"/>
+                                        <field name="amount"/>
+                                        <field name="method"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_booking_search" model="ir.ui.view">
+            <field name="name">hr.gym.booking.search</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_booking_pivot" model="ir.ui.view">
+            <field name="name">hr.gym.booking.pivot</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="arch" type="xml">
+                <pivot string="Attendance and Revenue">
+                    <field name="hall_id" type="row"/>
+                    <field name="class_type_id" type="col"/>
+                    <field name="final_price" type="measure"/>
+                    <field name="paid_amount" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_booking_graph" model="ir.ui.view">
+            <field name="name">hr.gym.booking.graph</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="arch" type="xml">
+                <graph string="Attendance and Revenue" type="bar">
+                    <field name="hall_id"/>
+                    <field name="final_price" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_hr_gym_booking" model="ir.actions.act_window">
+            <field name="name">Bookings</field>
+            <field name="res_model">hr.gym.booking</field>
+            <field name="view_mode">kanban,list,form,pivot,graph</field>
+            <field name="search_view_id" ref="view_hr_gym_booking_search"/>
+        </record>
+    </data>
+</odoo>

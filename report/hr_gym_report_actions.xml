@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_hr_gym_session_pdf" model="ir.actions.report">
+            <field name="name">Gym Sessions PDF</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_gym.report_hr_gym_session_document</field>
+            <field name="report_file">hr_gym.report_hr_gym_session_document</field>
+            <field name="binding_model_id" ref="model_hr_gym_class_session"/>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">list,form</field>
+            <field name="print_report_name">'Gym Sessions - %s' % (object.name or '')</field>
+        </record>
+
+        <record id="action_report_hr_gym_client_history_pdf" model="ir.actions.report">
+            <field name="name">Client Training History PDF</field>
+            <field name="model">hr.gym.client</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_gym.report_hr_gym_client_history_document</field>
+            <field name="report_file">hr_gym.report_hr_gym_client_history_document</field>
+            <field name="binding_model_id" ref="model_hr_gym_client"/>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">form</field>
+            <field name="print_report_name">'Client History - %s' % (object.name or '')</field>
+        </record>
+
+        <record id="action_report_hr_gym_trainer_history_pdf" model="ir.actions.report">
+            <field name="name">Trainer Training History PDF</field>
+            <field name="model">hr.gym.trainer</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_gym.report_hr_gym_trainer_history_document</field>
+            <field name="report_file">hr_gym.report_hr_gym_trainer_history_document</field>
+            <field name="binding_model_id" ref="model_hr_gym_trainer"/>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">form</field>
+            <field name="print_report_name">'Trainer History - %s' % (object.name or '')</field>
+        </record>
+
+        <record id="action_report_hr_gym_salary_pdf" model="ir.actions.report">
+            <field name="name">Trainer Salary Slip PDF</field>
+            <field name="model">hr.gym.trainer.salary</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_gym.report_hr_gym_salary_document</field>
+            <field name="report_file">hr_gym.report_hr_gym_salary_document</field>
+            <field name="binding_model_id" ref="model_hr_gym_trainer_salary"/>
+            <field name="binding_type">report</field>
+            <field name="binding_view_types">form</field>
+            <field name="print_report_name">'Salary Slip - %s' % (object.name or '')</field>
+        </record>
+    </data>
+</odoo>
