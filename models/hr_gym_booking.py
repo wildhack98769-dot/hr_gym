@@ -77,7 +77,7 @@ class HrGymBooking(models.Model):
             if discount_card and discount_card.active:
                 if not discount_card.valid_from or discount_card.valid_from <= fields.Date.context_today(self):
                     if not discount_card.valid_to or discount_card.valid_to >= fields.Date.context_today(self):
-                        if not discount_card.class_type_ids or session.class_type_id in discount_card.class_type_ids:
+                        if discount_card.applies_to_class_type(session.class_type_id):
                             discount_rate = discount_card.discount_percent
 
             base_price = session.final_price or session.base_price

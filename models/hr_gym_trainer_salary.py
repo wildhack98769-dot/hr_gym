@@ -1,6 +1,6 @@
 """Gym trainer salary models."""
 
-from datetime import date, timedelta
+from datetime import date, datetime, time
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
@@ -41,6 +41,28 @@ class HrGymTrainerSalary(models.Model):
             next_month = date(self.year, int(self.month) + 1, 1)
         return first, next_month
 
+    def _period_datetimes(self):
+        """Return datetime bounds for searching sessions in the salary month."""
+        self.ensure_one()
+        first, next_month = self._period_bounds()
+        return datetime.combine(first, time.min), datetime.combine(next_month, time.min)
+
+    def get_work_sessions(self, date_from, date_to):
+        """Return done sessions that fall into the requested period."""
+        self.ensure_one()
+        start_dt = datetime.combine(date_from, time.min)
+        end_dt = datetime.combine(date_to, time.max)
+        return self.env['hr.gym.class.session'].search(
+            [
+                ('trainer_id', '=', self.trainer_id.id),
+                ('status', '=', 'done'),
+                ('counted_in_salary', '=', True),
+                ('start_datetime', '>=', start_dt),
+                ('start_datetime', '<=', end_dt),
+            ],
+            order='start_datetime, id',
+        )
+
     @api.depends('line_ids.duration_hours', 'trainer_id.hourly_rate')
     def _compute_totals(self):
         """Aggregate counted hours and compute the salary amount."""
@@ -51,11 +73,20 @@ class HrGymTrainerSalary(models.Model):
     def action_compute_lines(self):
         """Rebuild salary lines from the trainer's worked sessions."""
         for salary in self:
-            first, next_month = salary._period_bounds()
-            sessions = salary.trainer_id.get_work_sessions(first, next_month - timedelta(days=1))
-            lines = [(5, 0, 0)]
-            for session in sessions:
-                lines.append(
+            start_dt, end_dt = salary._period_datetimes()
+            sessions = self.env['hr.gym.class.session'].search(
+                [
+                    ('trainer_id', '=', salary.trainer_id.id),
+                    ('status', '=', 'done'),
+                    ('counted_in_salary', '=', True),
+                    ('start_datetime', '>=', start_dt),
+                    ('start_datetime', '<', end_dt),
+                ],
+                order='start_datetime, id',
+            )
+            salary.line_ids = [
+                (5, 0, 0),
+                *[
                     (
                         0,
                         0,
@@ -73,8 +104,9 @@ class HrGymTrainerSalary(models.Model):
                             'counted_in_salary': session.counted_in_salary,
                         },
                     )
-                )
-            salary.line_ids = lines
+                    for session in sessions
+                ],
+            ]
 
     def action_mark_paid(self):
         """Mark the salary as paid and store the payment date."""

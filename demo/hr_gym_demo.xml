@@ -336,6 +336,23 @@
             <field name="default_account_id" ref="demo_cash_account"/>
         </record>
 
+        <record id="demo_user_gym_user" model="res.users">
+            <field name="name">Gym Demo User</field>
+            <field name="login">gym.user@example.com</field>
+            <field name="email">gym.user@example.com</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('hr_gym.group_hr_gym_user')])]"/>
+        </record>
+        <record id="demo_user_gym_admin" model="res.users">
+            <field name="name">Gym Demo Admin</field>
+            <field name="login">gym.admin@example.com</field>
+            <field name="email">gym.admin@example.com</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+            <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('hr_gym.group_hr_gym_admin')])]"/>
+        </record>
+
         <record id="demo_session_yoga" model="hr.gym.class.session">
             <field name="name">Yoga Morning</field>
             <field name="class_type_id" ref="demo_class_type_yoga"/>

@@ -21,7 +21,7 @@
             <field name="name">hr.gym.booking.kanban</field>
             <field name="model">hr.gym.booking</field>
             <field name="arch" type="xml">
-                <kanban>
+                <kanban default_group_by="state" on_create="quick_create" quick_create_view="hr_gym.view_hr_gym_booking_quick_create">
                     <field name="name"/>
                     <field name="session_id"/>
                     <field name="client_id"/>
@@ -58,6 +58,34 @@
                         </t>
                     </templates>
                 </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_booking_quick_create" model="ir.ui.view">
+            <field name="name">hr.gym.booking.form.quick.create</field>
+            <field name="model">hr.gym.booking</field>
+            <field name="priority">1000</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group class="hr_gym_quick_create_booking_form_group">
+                        <div class="d-flex align-items-center" colspan="2">
+                            <i class="fa fa-hashtag" title="Booking Name"/>
+                            <field name="name" nolabel="1" readonly="1" class="o_field_highlight w-100 mb-0"/>
+                        </div>
+                        <div class="d-flex align-items-center" colspan="2">
+                            <i class="fa fa-calendar" title="Session"/>
+                            <field name="session_id" nolabel="1" placeholder="Session" class="o_field_highlight w-100 mb-0"/>
+                        </div>
+                        <div class="d-flex align-items-center" colspan="2">
+                            <i class="fa fa-user" title="Client"/>
+                            <field name="client_id" nolabel="1" placeholder="Client" class="o_field_highlight w-100 mb-0"/>
+                        </div>
+                        <field name="state" invisible="1"/>
+                        <field name="final_price" invisible="1"/>
+                        <field name="paid_amount" invisible="1"/>
+                        <field name="balance" invisible="1"/>
+                    </group>
+                </form>
             </field>
         </record>
 
@@ -117,6 +145,14 @@
             <field name="arch" type="xml">
                 <search>
                     <field name="name"/>
+                    <filter name="state_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="state_confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter name="state_attended" string="Attended" domain="[('state', '=', 'attended')]"/>
+                    <filter name="state_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter name="group_by_state" string="Group by State" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_session" string="Group by Session" context="{'group_by': 'session_id'}"/>
+                    <filter name="group_by_client" string="Group by Client" context="{'group_by': 'client_id'}"/>
                 </search>
             </field>
         </record>
@@ -150,6 +186,7 @@
             <field name="res_model">hr.gym.booking</field>
             <field name="view_mode">kanban,list,form,pivot,graph</field>
             <field name="search_view_id" ref="view_hr_gym_booking_search"/>
+            <field name="context">{'search_default_group_by_state': 1}</field>
         </record>
     </data>
 </odoo>

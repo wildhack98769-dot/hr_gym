@@ -24,14 +24,20 @@
             <field name="name">hr.gym.class.session.kanban</field>
             <field name="model">hr.gym.class.session</field>
             <field name="arch" type="xml">
-                <kanban>
+                <kanban default_group_by="status" on_create="quick_create" quick_create_view="hr_gym.view_hr_gym_class_session_quick_create">
                     <field name="name"/>
                     <field name="start_datetime"/>
+                    <field name="end_datetime"/>
                     <field name="hall_id"/>
                     <field name="trainer_id"/>
                     <field name="class_type_id"/>
                     <field name="client_count"/>
+                    <field name="client_id"/>
+                    <field name="max_participants"/>
                     <field name="base_price"/>
+                    <field name="final_price"/>
+                    <field name="currency_id"/>
+                    <field name="counted_in_salary"/>
                     <field name="status"/>
                     <templates>
                         <t t-name="card">
@@ -60,6 +66,83 @@
                         </t>
                     </templates>
                 </kanban>
+            </field>
+        </record>
+
+        <record id="view_hr_gym_class_session_quick_create" model="ir.ui.view">
+            <field name="name">hr.gym.class.session.form.quick.create</field>
+            <field name="model">hr.gym.class.session</field>
+            <field name="priority">1000</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group col="2" class="hr_gym_quick_create_class_session_form_group">
+                        <group>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-tag me-2 text-muted" title="Session Name"/>
+                                <field name="name" nolabel="1" placeholder="Session name" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-list-alt me-2 text-muted" title="Class Type"/>
+                                <field name="class_type_id" nolabel="1" placeholder="Class Type" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-building me-2 text-muted" title="Hall"/>
+                                <field name="hall_id" nolabel="1" placeholder="Hall" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-user me-2 text-muted" title="Trainer"/>
+                                <field name="trainer_id" nolabel="1" placeholder="Trainer" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                        </group>
+                        <group>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-calendar me-2 text-muted" title="Start DateTime"/>
+                                <field name="start_datetime" nolabel="1" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-clock-o me-2 text-muted" title="End DateTime"/>
+                                <field name="end_datetime" nolabel="1" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-address-card me-2 text-muted" title="Client"/>
+                                <field name="client_id" nolabel="1" placeholder="Client" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-users me-2 text-muted" title="Max Participants"/>
+                                <field name="max_participants" nolabel="1" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                        </group>
+                        <group colspan="2">
+                            <separator string="Pricing"/>
+                            <field name="currency_id" invisible="1"/>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-1">
+                                    <i class="fa fa-money text-muted" title="Base Price"/>
+                                    <span class="text-muted">Base</span>
+                                    <field name="base_price" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}" class="o_field_highlight mb-0"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1">
+                                    <i class="fa fa-bolt text-muted" title="Final Price"/>
+                                    <span class="text-muted">Final</span>
+                                    <field name="final_price" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}" class="o_field_highlight mb-0 fw-bold"/>
+                                </div>
+                            </div>
+                        </group>
+                        <group colspan="2">
+                            <div class="d-flex align-items-center mb-2" colspan="2">
+                                <i class="fa fa-check-square me-2 text-muted" title="Counted in Salary"/>
+                                <field name="counted_in_salary" nolabel="1" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                            <div class="d-flex align-items-start mb-0" colspan="2">
+                                <i class="fa fa-sticky-note me-2 mt-1 text-muted" title="Note"/>
+                                <field name="note" nolabel="1" placeholder="Notes" class="o_field_highlight w-100 mb-0"/>
+                            </div>
+                        </group>
+                        <field name="status" invisible="1"/>
+                        <field name="client_count" invisible="1"/>
+                        <field name="duration_hours" invisible="1"/>
+                    </group>
+                </form>
             </field>
         </record>
 
@@ -143,6 +226,13 @@
             <field name="arch" type="xml">
                 <search>
                     <field name="name"/>
+                    <filter name="status_planned" string="Planned" domain="[('status', '=', 'planned')]"/>
+                    <filter name="status_done" string="Done" domain="[('status', '=', 'done')]"/>
+                    <filter name="status_cancelled" string="Cancelled" domain="[('status', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter name="group_by_status" string="Group by Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_by_hall" string="Group by Hall" context="{'group_by': 'hall_id'}"/>
+                    <filter name="group_by_trainer" string="Group by Trainer" context="{'group_by': 'trainer_id'}"/>
                 </search>
             </field>
         </record>
@@ -177,6 +267,7 @@
             <field name="res_model">hr.gym.class.session</field>
             <field name="view_mode">kanban,list,calendar,form,pivot,graph</field>
             <field name="search_view_id" ref="view_hr_gym_class_session_search"/>
+            <field name="context">{'search_default_group_by_status': 1}</field>
         </record>
 
         <record id="action_hr_gym_session_schedule" model="ir.actions.act_window">
@@ -184,6 +275,7 @@
             <field name="res_model">hr.gym.class.session</field>
             <field name="view_mode">kanban,calendar,list,form</field>
             <field name="search_view_id" ref="view_hr_gym_class_session_search"/>
+            <field name="context">{'search_default_group_by_status': 1}</field>
         </record>
     </data>
 </odoo>

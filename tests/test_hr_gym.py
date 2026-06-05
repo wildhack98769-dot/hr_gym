@@ -61,6 +61,14 @@ class TestHrGym(TransactionCase):
                 'base_price': 200.0,
             }
         )
+        self.child_class_type = self.env['hr.gym.class.type'].create(
+            {
+                'name': 'Group Training Advanced',
+                'parent_id': self.class_type.id,
+                'mode': 'group',
+                'base_price': 150.0,
+            }
+        )
         self.card = self.env['hr.gym.discount.card'].create(
             {
                 'name': 'Gold',
@@ -204,6 +212,14 @@ class TestHrGym(TransactionCase):
         self.assertEqual(booking.price_before_discount, 200.0)
         self.assertEqual(booking.discount_rate, 20.0)
         self.assertEqual(booking.final_price, 160.0)
+
+    def test_booking_discount_applies_to_child_class_types(self):
+        """Ensure a card assigned to a parent class type applies to its children."""
+        session = self._make_session(class_type=self.child_class_type)
+        booking = self._make_booking(session=session)
+        self.assertEqual(booking.price_before_discount, 150.0)
+        self.assertEqual(booking.discount_rate, 20.0)
+        self.assertEqual(booking.final_price, 120.0)
 
     def test_booking_wizard_creates_booking(self):
         """Ensure the booking wizard creates and confirms a booking."""

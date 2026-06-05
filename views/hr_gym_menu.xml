@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <menuitem id="menu_hr_gym_root" name="Gym Management" sequence="10" web_icon="hr_gym,static/description/icon.svg"/>
+        <menuitem id="menu_hr_gym_root" name="Gym Management" sequence="1" web_icon="hr_gym,static/description/icon.svg"/>
 
         <menuitem id="menu_hr_gym_master" name="Master Data" parent="menu_hr_gym_root" sequence="10"/>
         <menuitem id="menu_hr_gym_ops" name="Operations" parent="menu_hr_gym_root" sequence="20"/>
