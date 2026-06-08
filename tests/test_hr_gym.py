@@ -318,9 +318,7 @@ class TestHrGym(TransactionCase):
         product = self.env['product.template'].create(
             {
                 'name': 'Yoga Pass',
-                'detailed_type': 'service',
                 'uom_id': unit.id,
-                'uom_po_id': unit.id,
                 'gym_is_service': True,
                 'gym_price_factor': 1.5,
             }

@@ -5,14 +5,28 @@
             <field name="name">Gym halls: active only</field>
             <field name="model_id" ref="model_hr_gym_hall"/>
             <field name="domain_force">[('active', '=', True)]</field>
-            <field name="groups" eval="[(4, ref('group_hr_gym_user')), (4, ref('group_hr_gym_admin'))]"/>
+            <field name="groups" eval="[(4, ref('group_hr_gym_user'))]"/>
+        </record>
+
+        <record id="rule_hr_gym_hall_admin_all" model="ir.rule">
+            <field name="name">Gym halls: admin access all</field>
+            <field name="model_id" ref="model_hr_gym_hall"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_hr_gym_admin'))]"/>
         </record>
 
         <record id="rule_hr_gym_booking_no_cancelled" model="ir.rule">
             <field name="name">Gym bookings: no cancelled records</field>
             <field name="model_id" ref="model_hr_gym_booking"/>
             <field name="domain_force">[('state', '!=', 'cancelled')]</field>
-            <field name="groups" eval="[(4, ref('group_hr_gym_user')), (4, ref('group_hr_gym_admin'))]"/>
+            <field name="groups" eval="[(4, ref('group_hr_gym_user'))]"/>
+        </record>
+
+        <record id="rule_hr_gym_booking_admin_all" model="ir.rule">
+            <field name="name">Gym bookings: admin access all</field>
+            <field name="model_id" ref="model_hr_gym_booking"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_hr_gym_admin'))]"/>
         </record>
     </data>
 </odoo>
